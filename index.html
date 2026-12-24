@@ -278,6 +278,14 @@ const GENERIC = "Olá! Vi o site da Casa de Sá e gostava de saber a disponibili
 document.getElementById("waContact").href = wa(GENERIC);
 document.getElementById("waFloat").href = wa(GENERIC);
 
+/* Aviso à proprietária de cada pedido (ntfy.sh; só datas e n.º de pessoas, sem dados pessoais) */
+const NTFY = "https://ntfy.sh/casadesa-reservas-17f02159d5";
+function notify(title, body){
+  try{ fetch(NTFY,{method:"POST",body:body,headers:{"Title":title,"Tags":"house"},keepalive:true,mode:"no-cors"}); }catch(e){}
+}
+document.getElementById("waContact").addEventListener("click",()=>notify("Contacto pelo site","Alguém abriu o WhatsApp do António a partir dos contactos do site (sem datas)."));
+document.getElementById("waFloat").addEventListener("click",()=>notify("Contacto pelo site","Alguém abriu o WhatsApp do António pelo botão do site (sem datas)."));
+
 /* Galeria */
 const PHOTOS = [
   ["sala","Sala com lareira e sofás","big"],
@@ -368,6 +376,11 @@ function update(){
   } else { a.href="#"; a.setAttribute("aria-disabled","true"); }
 }
 document.getElementById("pax").onchange=update;
+document.getElementById("sendWa").addEventListener("click",()=>{
+  if(!(ci&&co)) return;
+  const n=(new Date(co)-new Date(ci))/864e5;
+  notify("Pedido de reserva pelo site","Entrada "+fmt(ci)+" · Saída "+fmt(co)+" ("+n+" noites) · "+document.getElementById("pax").value+" pessoas · código MAPA");
+});
 document.getElementById("prev").onclick=()=>{start=Math.max(0,start-1);render();};
 document.getElementById("next").onclick=()=>{start=Math.min(12-SHOW,start+1);render();};
 
