@@ -614,7 +614,8 @@ LOOPS.forEach(([f,t0])=>{ const t=T(t0);
   strip.appendChild(fig); vio.observe(fig.querySelector("video"));
 });
 vio.observe(document.getElementById("visitaVid"));
-document.querySelectorAll(".tt").forEach(el=>{ el.querySelector("button").onclick=()=>{ el.innerHTML='<iframe src="https://www.tiktok.com/player/v1/'+el.dataset.id+'?autoplay=1&muted=1&rel=0&description=1" title="'+T(el.dataset.t)+'" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>'; }; });
+/* TikTok: o leitor oficial do TikTok, com a capa do próprio vídeo (só carrega quando a secção aparece) */
+document.querySelectorAll(".tt").forEach(el=>{ el.innerHTML='<iframe loading="lazy" src="https://www.tiktok.com/player/v1/'+el.dataset.id+'?muted=1&rel=0&description=1&music_info=0" title="'+T(el.dataset.t)+'" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>'; });
 /* Vídeos do YouTube: só carregam quando se carrega no play */
 document.querySelectorAll(".yt").forEach(el=>{
   const id=el.dataset.id, t=T(el.dataset.t);
