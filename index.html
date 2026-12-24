@@ -58,6 +58,8 @@ nav.menu a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
 .btn-madeira:hover{background:var(--madeira-esc)}
 .btn-wa{background:var(--musgo);color:#fff}
 .btn-wa:hover{background:var(--musgo-esc)}
+.lang{font:600 .85rem Figtree,sans-serif;letter-spacing:.04em;color:inherit;text-decoration:none;border:1.5px solid currentColor;border-radius:999px;padding:6px 10px;margin-left:auto;margin-right:12px;opacity:.9}
+.lang:hover{opacity:1}
 .btn-line{border:1.5px solid currentColor;color:inherit;background:transparent;padding:11px 18px}
 .btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
 
@@ -221,6 +223,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 .musica{position:fixed;left:18px;bottom:18px;z-index:30;display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;border:1.5px solid #6b4e35;background:#f6eed8;color:#3a2414;font:600 .9rem Figtree,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.2)}
 .musica svg{width:18px;height:18px;color:#8e2a1c}
 @media (max-width:600px){.musica span{display:none}.musica{padding:12px}}
+.musica.mini span{display:none}.musica.mini{padding:12px}
 .musica-box{position:fixed;left:18px;bottom:76px;z-index:31;width:320px;max-width:calc(100vw - 36px);background:#f6eed8;border:1.5px solid #6b4e35;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.3);overflow:hidden}
 .mb-top{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 10px;font-size:.85rem;color:#3a2414}
 .mb-top button{border:0;background:none;font-size:1.4rem;line-height:1;color:#3a2414}
@@ -246,6 +249,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
       <a href="mapa/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#f6eed8" stroke="#3f2c1a" stroke-width="1.3"/><circle cx="12" cy="12" r="7.6" fill="none" stroke="#3f2c1a" stroke-width=".6"/><path d="M12 3.2 13.6 12 12 20.8 10.4 12z" fill="#f6eed8" stroke="#3f2c1a" stroke-width=".9" stroke-linejoin="round"/><path d="M12 3.2 13.6 12h-3.2z" fill="#8e2a1c" stroke="#3f2c1a" stroke-width=".9" stroke-linejoin="round"/><path d="M3.2 12 12 10.6 20.8 12 12 13.4z" fill="#d9c9a3" stroke="#3f2c1a" stroke-width=".8" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.2" fill="#3f2c1a"/></svg><span>Mapa encantado</span></a>
       <a href="#contactos"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6h19v13h-19z" fill="#f6eed8" stroke="#3f2c1a" stroke-width="1.3" stroke-linejoin="round"/><path d="M2.5 6 12 13.5 21.5 6" fill="none" stroke="#3f2c1a" stroke-width="1.2" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3" fill="#8e2a1c" stroke="#5a1a10" stroke-width=".8"/><path d="M10.8 13.5h2.4M12 12.3v2.4" stroke="#e8b0a0" stroke-width=".7"/></svg><span>Contactos</span></a>
     </nav>
+    <a class="lang" id="langBtn" href="?lang=en" hreflang="en">EN</a>
     <a class="btn btn-line morph" id="topBook" href="#disponibilidade"><svg class="ic" viewBox="0 0 26 22" aria-hidden="true"><path d="M2 3v17M24 9v11" stroke="#3f2c1a" stroke-width="1.6" stroke-linecap="round"/><path d="M2 5.5h3.5v9H2z" fill="#7b4a2b" stroke="#3f2c1a" stroke-width="1"/><path d="M2 14.5h22v3H2z" fill="#7b4a2b" stroke="#3f2c1a" stroke-width="1"/><path d="M5.5 14.5c0-3 1.5-4.2 4-4.2h11c2 0 3.5 1.2 3.5 4.2z" fill="#f6eed8" stroke="#3f2c1a" stroke-width="1"/><path d="M5.8 10.6c.4-1.6 1.4-2.4 3-2.4h2.6c1.2 0 1.6 1 1.6 2.1" fill="#fff" stroke="#3f2c1a" stroke-width=".9"/><path d="M14 12.4h8.8M15 13.6h7" stroke="#c4572f" stroke-width=".6"/></svg><span class="mt">Reservar</span></a>
   </div>
 </header>
@@ -407,7 +411,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 <section id="disponibilidade">
   <div class="wrap">
     <h2>Disponibilidade</h2>
-    <p class="lead">Escolhe o dia de entrada e o dia de saída, e os extras que quiseres. O pedido segue pelo WhatsApp com as datas, e confirmamos a reserva e o preço por lá.</p>
+    <p class="lead">Contacta-nos pelo WhatsApp!</p>
     <div class="cal-head">
       <span class="muted" id="updated"></span>
       <div class="cal-nav"><button id="prev" aria-label="Meses anteriores">‹</button> <button id="next" aria-label="Meses seguintes">›</button></div>
@@ -472,10 +476,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 </div>
 
 <script>
+/* Língua: PT por omissão para quem tem o browser em português; EN para os outros. ?lang=en|pt muda e fica guardado. */
+const LANG=(()=>{try{const q=new URLSearchParams(location.search).get("lang"); if(q==="en"||q==="pt"){localStorage.setItem("lang",q);return q;} const s=localStorage.getItem("lang"); if(s==="en"||s==="pt") return s;}catch(e){} return /^pt/i.test(navigator.language||"pt")?"pt":"en";})();
+const EN={"Casa de Sá · casa de pedra em Covide, Gerês": "Casa de Sá · stone house in Covide, Gerês", "A casa": "The house", "Por dentro": "Inside", "Mapa encantado": "Enchanted map", "Contactos": "Contact", "Reservar": "Book", "Reserva direta pelo WhatsApp": "Book directly on WhatsApp", "Casa de pedra na aldeia de Covide, no Parque Nacional da Peneda-Gerês.": "A stone house in the village of Covide, in Peneda-Gerês National Park.", "Entrada": "Check-in", "Saída": "Check-out", "Hóspedes": "Guests", "Ver disponibilidade": "Check availability", "Granito, madeira e uma lareira para as noites frias da serra. A Casa de Sá fica no Lugar de Sá, em Covide, à porta do trilho da Calcedónia, da Geira Romana e dos poços da Serra mágica do Gerês.": "Granite, wood and a fireplace for cold mountain nights. Casa de Sá is in Lugar de Sá, Covide, on the doorstep of the Calcedónia trail, the Roman Geira road and the pools of the magical Gerês mountains.", "6 pessoas + 2": "6 guests + 2", "2 quartos de casal, 1 quarto com 2 camas individuais e sofá-cama": "2 double bedrooms, 1 twin room and a sofa bed", "2 casas de banho": "2 bathrooms", "com chuveiro": "with shower", "Lareira": "Fireplace", "na sala de estar": "in the living room", "Sala de jogos": "Games room", "matraquilhos, setas e jogos de tabuleiro": "table football, darts and board games", "Garagem": "Garage", "com churrasqueira": "with barbecue", "Animais bem-vindos": "Pets welcome", "e com muito com que se entreter": "with plenty to keep them busy", "Fotografias": "Photos", "Tudo o que precisas para uns dias sem pressa, em família ou com amigos.": "Everything you need for a few unhurried days with family or friends.", "Sala de estar": "Living room", "Lareira, televisão e jogos de tabuleiro": "Fireplace, TV and board games", "Cozinha": "Kitchen", "Totalmente equipada: fogão, forno e máquina de café": "Fully equipped: hob, oven and coffee machine", "Quartos": "Bedrooms", "Aquecimento e televisão": "Heating and TV", "Lavandaria": "Laundry", "Máquina de lavar roupa": "Washing machine", "Exterior": "Outside", "Garagem com churrasqueira e estacionamento público na aldeia": "Garage with barbecue, and public parking in the village", "Internet": "Internet", "Wi-Fi em toda a casa": "Wi-Fi throughout the house", "Entrada e saída": "Check-in and check-out", "Check-in a partir das 17h00, check-out até às 11h00": "Check-in from 5 pm, check-out by 11 am", "Assistência": "Help", "Sempre que precisares, pelo 923 125 413": "Whenever you need it, on +351 923 125 413", "Uma aldeia de granito entre campos e serra, dentro do Parque Nacional da Peneda-Gerês.": "A granite village between fields and mountains, inside Peneda-Gerês National Park.", "O Gerês à porta": "Gerês on the doorstep", "«…uma espécie de genialidade da natureza.»": "“…a kind of genius of nature.”", "Miguel Torga, sobre o Gerês,": "Miguel Torga on Gerês,", "A Fenda da Calcedónia": "The Calcedónia crevice", "· vídeo de": "· video by", "A serra do Gerês vista do ar": "The Gerês mountains from the air", "Poços e cascatas": "Pools and waterfalls", "na floresta de Covide, perto da aldeia": "in the Covide forest, close to the village", "Cascata da Portela do Homem": "Portela do Homem waterfall", "≈ 25 min · estacionar junto ao antigo posto da fronteira e descer a pé": "≈ 25 min · park by the old border post and walk down", "Cascata do Arado": "Arado waterfall", "≈ 45 min · da ponte sobre o rio Arado, uma escadaria de pedra sobe ao miradouro": "≈ 45 min · from the bridge over the Arado river, stone steps climb to the viewpoint", "≈ 45 min · Cabril, Montalegre · trilho a partir da aldeia do Xertelo": "≈ 45 min · Cabril, Montalegre · trail from the village of Xertelo", "≈ 55 min · trilho de cerca de 13 km a partir da Capela de Santa Luzia, em Cela": "≈ 55 min · a trail of about 13 km from the Santa Luzia chapel in Cela", "Cascata de Cela Cavalos": "Cela Cavalos waterfall", "≈ 60 min · no caminho para o Poço Dola": "≈ 60 min · on the way to Poço Dola", "Cascata de Pitões das Júnias": "Pitões das Júnias waterfall", "em Pitões das Júnias · uma queda de água de 30 metros": "in Pitões das Júnias · a 30-metre waterfall", "Trilhos marcados": "Waymarked trails", "PR1 · Trilho da Cidade da Calcedónia": "PR1 · Cidade da Calcedónia trail", "7 km · 4 h · parte do Calvário, em Covide; passa perto da Fenda da Calcedónia": "7 km · 4 h · starts at the Calvário in Covide; passes near the Calcedónia crevice", "PR2 · Trilho do Castelo": "PR2 · Castelo trail", "14 km · 6 h · parte de Covide (Calvário) ou do Cruzeiro do Monte; serra de Santa Isabel": "14 km · 6 h · starts in Covide (Calvário) or at Cruzeiro do Monte; Santa Isabel hills", "PR3 · Trilho dos Currais": "PR3 · Currais trail", "10 km · 4 h · médio · parte das Termas do Gerês": "10 km · 4 h · moderate · starts at Termas do Gerês", "PR5 · Trilho da Águia do Sarilhão": "PR5 · Águia do Sarilhão trail", "9 km · 3 h · médio · Campo do Gerês e Vilarinho da Furna": "9 km · 3 h · moderate · Campo do Gerês and Vilarinho da Furna", "PR6 · Trilho dos Miradouros": "PR6 · Viewpoints trail", "12 km · 5 h · médio · Junceda, Boneca, Fraga Negra": "12 km · 5 h · moderate · Junceda, Boneca, Fraga Negra", "PR7 · Trilho de São Bento": "PR7 · São Bento trail", "14 km · 6 h · médio · Rio Caldo e São Bento da Porta Aberta": "14 km · 6 h · moderate · Rio Caldo and São Bento da Porta Aberta", "PR9 · Trilho da Geira": "PR9 · Geira trail", "10 km · 4 h · médio · milhas romanas XV a XVIII": "10 km · 4 h · moderate · Roman milestones XV to XVIII", "PR10 · Trilho da Preguiça": "PR10 · Preguiça trail", "6 km · 3 h · médio · cascatas do Leonte e da Laja": "6 km · 3 h · moderate · Leonte and Laja waterfalls", "PR11 · Trilho das Silhas dos Ursos": "PR11 · Silhas dos Ursos trail", "5 km · 3 h · médio · parte da Junceda": "5 km · 3 h · moderate · starts at Junceda", "PR12 · Trilho dos Moinhos de Santa Isabel do Monte": "PR12 · Santa Isabel do Monte mills trail", "18 km · 7 h · médio · 28 moinhos": "18 km · 7 h · moderate · 28 watermills", "PR13 · Trilho da Albufeira da Caniçada": "PR13 · Caniçada reservoir trail", "13 km · 5 h · médio · barragem e o mural de Vhils": "13 km · 5 h · moderate · the dam and the Vhils mural", "PR14 · Trilho do Sobreiral da Ermida": "PR14 · Ermida cork-oak trail", "14 km (ou 6 km) · 5 h · médio · ponte e cascata do Arado": "14 km (or 6 km) · 5 h · moderate · Arado bridge and waterfall", "PR15 · Trilho do Bom Jesus das Mós": "PR15 · Bom Jesus das Mós trail", "perto de Covide": "near Covide", "Trilho do Pão, do Azeite e dos Miradouros": "Bread, Olive Oil and Viewpoints trail", "12 km · 6 h · circular · parte de Fafião e passa pelo Fojo do Lobo": "12 km · 6 h · loop · starts in Fafião and passes the Fojo do Lobo wolf trap", "GR50 · Grande Rota Peneda-Gerês": "GR50 · Peneda-Gerês long-distance route", "190 km em 19 etapas · possivelmente o percurso mais desafiante do Parque": "190 km in 19 stages · possibly the most challenging route in the Park", "GR34 · Grande Rota da Serra Amarela": "GR34 · Serra Amarela long-distance route", "35 km em 4 etapas · difícil · troços afetados pelos incêndios de julho de 2025": "35 km in 4 stages · hard · some sections affected by the July 2025 fires", "Todos estão no": "They are all on the", "mapa encantado": "enchanted map", ", com a localização e os tempos de carro a partir da casa.": ", with locations and driving times from the house.", "Perto da casa": "Near the house", "Tempos aproximados de carro a partir da Casa de Sá.": "Approximate driving times from Casa de Sá.", "restaurante a 1 min": "restaurant, 1 min away", "≈ 30 min pela estrada romana": "≈ 30 min along the Roman road", "Sé de Braga": "Braga Cathedral", "Aeroporto do Porto": "Porto Airport", "o mapa encantado": "the enchanted map", "Cascatas, miradouros, aldeias e lendas da serra num mapa interativo feito para os hóspedes da casa.": "Waterfalls, viewpoints, villages and mountain legends on an interactive map made for our guests.", "Abrir o mapa": "Open the map", "Disponibilidade": "Availability", "Livre": "Free", "Ocupado": "Booked", "A tua escolha": "Your dates", "Extras para a estadia": "Extras for your stay", "Opcionais. A mensagem do WhatsApp pergunta logo o preço dos extras que escolheres.": "Optional. The WhatsApp message asks for the price of the extras you choose.", "Pedir reserva": "Request booking", "Alojamento Local n.º 174389/AL": "Local Accommodation licence no. 174389/AL", "Livro de Reclamações": "Complaints Book", "Ouvir as Cantadeiras do Campo do Gerês": "Listen to the Cantadeiras do Campo do Gerês", "Secções": "Sections", "Procurar datas": "Search dates", "Fachada de granito da Casa de Sá, com duas portas de madeira e vasos nas janelas": "Granite front of Casa de Sá, with two wooden doors and flower pots in the windows", "Vídeo de visita à Casa de Sá": "Video tour of Casa de Sá", "A aldeia de Covide vista do alto, com campos verdes e a serra ao fundo": "The village of Covide from above, with green fields and the mountains behind", "O mapa encantado do Gerês, com a Casa de Sá, a Calcedónia e a Serra do Gerês": "The enchanted map of Gerês, with Casa de Sá, the Calcedónia and the Gerês mountains", "Meses anteriores": "Previous months", "Meses seguintes": "Next months", "Falar connosco pelo WhatsApp": "Message us on WhatsApp", "Fechar a música": "Close the music", "Fotografia": "Photo", "Fechar": "Close", "Anterior": "Previous", "Seguinte": "Next", "Olá! Vi o site da Casa de Sá e gostava de saber a disponibilidade e o preço.": "Hello! I saw the Casa de Sá website and would like to know about availability and prices.", "preço sob pedido": "price on request", "Lenha para a lareira": "Firewood for the fireplace", "Lenha pronta à chegada": "Firewood ready when you arrive", "Café": "Coffee", "Café para a máquina da cozinha": "Coffee for the kitchen machine", "Pequeno-almoço caseiro": "Homemade breakfast", "Preparado por vizinhos da aldeia": "Made by neighbours in the village", "Mesa no Cantinho do Antigamente": "Table at Cantinho do Antigamente", "Restaurante a 1 minuto; dia e hora a combinar": "Restaurant 1 minute away; day and time to arrange", "Sala com lareira e sofás": "Living room with fireplace and sofas", "Mesa de jantar e cozinha": "Dining table and kitchen", "Cozinha equipada": "Equipped kitchen", "Quarto de casal": "Double bedroom", "Quarto com duas camas": "Twin bedroom", "Sala de jogos com matraquilhos": "Games room with table football", "Casa de banho": "Bathroom", "Vista sobre os telhados de Covide": "View over the rooftops of Covide", "O vale de Covide": "The Covide valley", "Rua da Casa de Sá": "The street of Casa de Sá", "Ver fotografia: ": "View photo: ", "Ser feliz": "Be happy", "Neve na serra": "Snow in the mountains", "Garranos": "Garrano horses", "Ribeiros e bosques": "Streams and woods", "Pôr do sol na serra": "Sunset in the mountains", "Vacas no caminho": "Cows on the path", "Água cristalina": "Crystal-clear water", "Ver vídeo: ": "Watch video: ", "Escolhe a entrada e a saída.": "Choose your check-in and check-out dates.", "A data de entrada já passou.": "The check-in date has already passed.", "A saída tem de ser depois da entrada.": "Check-out must be after check-in.", "Há noites ocupadas entre essas datas. Vê os dias livres no calendário.": "Some nights between those dates are booked. See the free days on the calendar.", "Datas livres. Escolhe os extras, se quiseres, e carrega em «Pedir reserva».": "Those dates are free. Choose any extras and press “Request booking”.", "Não foi possível ler o calendário. Pergunta-nos pelo WhatsApp.": "The calendar couldn't be loaded. Ask us on WhatsApp.", "A Fenda da Calcedónia, por Nelka": "The Calcedónia crevice, by Nelka", "Voo sobre o Gerês, por Hian Battiston": "Flight over Gerês, by Hian Battiston", "Contacta-nos pelo WhatsApp!": "Message us on WhatsApp!"};
+const T=s=>LANG==="en"&&EN[s]!=null?EN[s]:s;
+const LOC=LANG==="en"?"en-GB":"pt-PT";
+(function(){
+  const lb=document.getElementById("langBtn");
+  lb.textContent=LANG==="en"?"PT":"EN"; lb.href="?lang="+(LANG==="en"?"pt":"en"); lb.hreflang=LANG==="en"?"pt":"en";
+  lb.setAttribute("aria-label",LANG==="en"?"Ver em português":"View in English");
+  if(LANG!=="en") return;
+  document.documentElement.lang="en"; document.title=T(document.title);
+  const md=document.querySelector('meta[name="description"]'); if(md) md.content="Stone house for 6 guests (+2 on a sofa bed) in Covide, Terras de Bouro, in Peneda-Gerês National Park. Book directly on WhatsApp.";
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest("script,style")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  const ns=[]; while(w.nextNode()) ns.push(w.currentNode);
+  ns.forEach(n=>{const k=n.nodeValue.replace(/\s+/g," ").trim(); if(k&&EN[k]!=null){const m=n.nodeValue.match(/^\s*/)[0], e=n.nodeValue.match(/\s*$/)[0]; n.nodeValue=m+EN[k]+e;}});
+  document.querySelectorAll("[alt],[aria-label],[placeholder],[title]").forEach(el=>["alt","aria-label","placeholder","title"].forEach(a=>{const v=el.getAttribute(a); if(v&&EN[v]!=null) el.setAttribute(a,EN[v]);}));
+})();
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const PHONE = "351923125413";
 const wa = t => "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(t);
-const GENERIC = "Olá! Vi o site da Casa de Sá e gostava de saber a disponibilidade e o preço.";
+const GENERIC = T("Olá! Vi o site da Casa de Sá e gostava de saber a disponibilidade e o preço.");
 document.getElementById("waContact").href = wa(GENERIC);
 document.getElementById("waFloat").href = wa(GENERIC);
 
@@ -489,7 +510,7 @@ const EXTRAS = [
 const exGrid=document.getElementById("exGrid");
 EXTRAS.forEach(x=>{
   const l=document.createElement("label"); l.className="ex";
-  l.innerHTML='<input type="checkbox" value="'+x.id+'"><span><b>'+x.nome+'</b><span>'+x.desc+'</span><em>'+(x.preco||"preço sob pedido")+'</em></span>';
+  l.innerHTML='<input type="checkbox" value="'+x.id+'"><span><b>'+T(x.nome)+'</b><span>'+T(x.desc)+'</span><em>'+(x.preco||T("preço sob pedido"))+'</em></span>';
   exGrid.appendChild(l);
 });
 const chosenExtras=()=>[...exGrid.querySelectorAll("input:checked")].map(i=>EXTRAS.find(x=>x.id===i.value).nome);
@@ -505,7 +526,7 @@ document.getElementById("waFloat").addEventListener("click",()=>notify("Contacto
 
 /* Topo transparente sobre o vídeo, sólido depois */
 const topBar = document.getElementById("top");
-new IntersectionObserver(([e])=>{topBar.classList.toggle("solid", !e.isIntersecting); document.getElementById("waFloat").classList.toggle("hide", e.isIntersecting);}, {rootMargin:"-70px 0px 0px 0px"}).observe(document.querySelector(".hero .sub"));
+new IntersectionObserver(([e])=>{topBar.classList.toggle("solid", !e.isIntersecting); document.getElementById("waFloat").classList.toggle("hide", e.isIntersecting); document.getElementById("musica").classList.toggle("mini", !e.isIntersecting);}, {rootMargin:"-70px 0px 0px 0px"}).observe(document.querySelector(".hero .sub"));
 
 /* Vídeo do topo: horizontal no computador, vertical no telemóvel */
 const mobileHero = matchMedia("(max-aspect-ratio: 4/5)").matches;
@@ -533,12 +554,12 @@ const PHOTOS = [
 ];
 const g = document.getElementById("gallery");
 PHOTOS.forEach((p,i)=>{
-  const b=document.createElement("button"); b.className=p[2]; b.setAttribute("aria-label","Ver fotografia: "+p[1]);
-  b.innerHTML='<img loading="lazy" src="img/'+p[0]+'-p.jpg" alt="'+p[1]+'">';
+  const b=document.createElement("button"); b.className=p[2]; b.setAttribute("aria-label",T("Ver fotografia: ")+T(p[1]));
+  b.innerHTML='<img loading="lazy" src="img/'+p[0]+'-p.jpg" alt="'+T(p[1])+'">';
   b.onclick=()=>openLb(i); g.appendChild(b);
 });
 const lb=document.getElementById("lb"), lbImg=lb.querySelector("img"); let cur=0;
-function openLb(i){cur=(i+PHOTOS.length)%PHOTOS.length; lbImg.src="img/"+PHOTOS[cur][0]+".jpg"; lbImg.alt=PHOTOS[cur][1]; lb.classList.add("on"); lb.querySelector(".lb-x").focus();}
+function openLb(i){cur=(i+PHOTOS.length)%PHOTOS.length; lbImg.src="img/"+PHOTOS[cur][0]+".jpg"; lbImg.alt=T(PHOTOS[cur][1]); lb.classList.add("on"); lb.querySelector(".lb-x").focus();}
 lb.querySelector(".lb-x").onclick=()=>lb.classList.remove("on");
 lb.querySelector(".lb-p").onclick=()=>openLb(cur-1);
 lb.querySelector(".lb-n").onclick=()=>openLb(cur+1);
@@ -549,7 +570,7 @@ document.addEventListener("keydown",e=>{if(!lb.classList.contains("on"))return; 
 /* «Ser feliz»: as letras mudam quando se carrega em reservar */
 function feliz(btn){
   const el=btn.querySelector(".mt"); if(!el||el.dataset.done) return; el.dataset.done=1;
-  const t="Ser feliz";
+  const t=T("Ser feliz");
   if(RM){ el.textContent=t; return; }
   el.innerHTML=[...t].map((c,i)=>'<span class="mf" style="animation-delay:'+(i*55)+'ms">'+(c===" "?"&nbsp;":c)+'</span>').join("");
   setTimeout(()=>{ el.textContent=el.dataset.orig; delete el.dataset.done; }, 4000);
@@ -575,7 +596,7 @@ document.getElementById("musicaX").addEventListener("click",()=>{ mBox.hidden=tr
 /* O Gerês à porta */
 const LOOPS = [["neve","Neve na serra"],["garranos","Garranos"],["pocomacho","Poço Macho"],["rio","Ribeiros e bosques"],["sol","Pôr do sol na serra"],["vacas","Vacas no caminho"],["agua","Água cristalina"]];
 const strip=document.getElementById("strip");
-LOOPS.forEach(([f,t])=>{
+LOOPS.forEach(([f,t0])=>{ const t=T(t0);
   const fig=document.createElement("figure");
   fig.innerHTML='<video src="vid/g-'+f+'.mp4" poster="vid/g-'+f+'.jpg" muted playsinline loop preload="none" aria-label="'+t+'"></video><figcaption>'+t+'</figcaption>';
   strip.appendChild(fig); vio.observe(fig.querySelector("video"));
@@ -583,8 +604,8 @@ LOOPS.forEach(([f,t])=>{
 vio.observe(document.getElementById("visitaVid"));
 /* Vídeos do YouTube: só carregam quando se carrega no play */
 document.querySelectorAll(".yt").forEach(el=>{
-  const id=el.dataset.id, t=el.dataset.t;
-  el.innerHTML='<button aria-label="Ver vídeo: '+t+'"><img loading="lazy" src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg" alt=""><span class="play"></span></button>';
+  const id=el.dataset.id, t=T(el.dataset.t);
+  el.innerHTML='<button aria-label="'+T("Ver vídeo: ")+t+'"><img loading="lazy" src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg" alt=""><span class="play"></span></button>';
   el.querySelector("button").onclick=()=>{const st=el.dataset.start?'&start='+el.dataset.start:''; el.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&rel=0'+st+'" title="'+t+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';};
 });
 
@@ -606,10 +627,10 @@ function render(){
   for(let m=0;m<SHOW;m++){
     const first=new Date(base.getFullYear(), base.getMonth()+start+m, 1);
     const div=document.createElement("div"); div.className="month";
-    const mn=first.toLocaleDateString("pt-PT",{month:"long"});
+    const mn=first.toLocaleDateString(LOC,{month:"long"});
     div.innerHTML="<h4>"+mn.charAt(0).toUpperCase()+mn.slice(1)+" "+first.getFullYear()+"</h4>";
     const grid=document.createElement("div"); grid.className="grid7";
-    ["S","T","Q","Q","S","S","D"].forEach(d=>{const e=document.createElement("div");e.className="dow";e.textContent=d;grid.appendChild(e);});
+    (LANG==="en"?["M","T","W","T","F","S","S"]:["S","T","Q","Q","S","S","D"]).forEach(d=>{const e=document.createElement("div");e.className="dow";e.textContent=d;grid.appendChild(e);});
     const off=(first.getDay()+6)%7;
     for(let i=0;i<off;i++){const e=document.createElement("span");e.className="day empty";grid.appendChild(e);}
     const days=new Date(first.getFullYear(), first.getMonth()+1, 0).getDate();
@@ -617,7 +638,7 @@ function render(){
       const s=iso(new Date(first.getFullYear(), first.getMonth(), d));
       const b=document.createElement("button"); b.className="day"; b.textContent=d; b.dataset.d=s;
       if(s<today){b.classList.add("past"); b.disabled=true;}
-      else if(nightBusy(s) && !(ci && !co && s>ci && rangeFree(ci,s))){b.classList.add("busy"); b.disabled=true; b.title="Ocupado";}
+      else if(nightBusy(s) && !(ci && !co && s>ci && rangeFree(ci,s))){b.classList.add("busy"); b.disabled=true; b.title=T("Ocupado");}
       if(ci===s || co===s) b.classList.add("sel");
       if(ci && co && s>ci && s<co) b.classList.add("range");
       b.onclick=()=>pick(s);
@@ -629,11 +650,11 @@ function render(){
   document.getElementById("next").disabled = start>=12-SHOW;
 }
 function check(a,b){
-  if(!a||!b) return "Escolhe a entrada e a saída.";
-  if(a<today) return "A data de entrada já passou.";
-  if(b<=a) return "A saída tem de ser depois da entrada.";
-  if(nights(a,b)<MIN_NIGHTS) return "A estadia mínima é de "+MIN_NIGHTS+" noites.";
-  if(!rangeFree(a,b)) return "Há noites ocupadas entre essas datas. Vê os dias livres no calendário.";
+  if(!a||!b) return T("Escolhe a entrada e a saída.");
+  if(a<today) return T("A data de entrada já passou.");
+  if(b<=a) return T("A saída tem de ser depois da entrada.");
+  if(nights(a,b)<MIN_NIGHTS) return LANG==="en"?"The minimum stay is "+MIN_NIGHTS+" nights.":"A estadia mínima é de "+MIN_NIGHTS+" noites.";
+  if(!rangeFree(a,b)) return T("Há noites ocupadas entre essas datas. Vê os dias livres no calendário.");
   return "";
 }
 function pick(s){
@@ -648,7 +669,10 @@ function update(){
   const a=document.getElementById("sendWa");
   if(ci && co){
     const ex=chosenExtras();
-    a.href=wa("Olá! Vi o site da Casa de Sá e gostava de reservar.\nEntrada: "+fmt(ci)+"\nSaída: "+fmt(co)+" ("+nights(ci,co)+" noites)\nHóspedes: "+document.getElementById("pax").value+(ex.length?"\n\nTambém gostava de: "+ex.join(", ")+".\nPodem dizer-me o preço destes extras?":""));
+    const pax=document.getElementById("pax").value;
+    a.href=wa(LANG==="en"
+      ? "Hello! I saw the Casa de Sá website and would like to book.\nCheck-in: "+fmt(ci)+"\nCheck-out: "+fmt(co)+" ("+nights(ci,co)+" nights)\nGuests: "+pax+(ex.length?"\n\nI'd also like: "+ex.map(T).join(", ")+".\nCould you tell me the price of these extras?":"")
+      : "Olá! Vi o site da Casa de Sá e gostava de reservar.\nEntrada: "+fmt(ci)+"\nSaída: "+fmt(co)+" ("+nights(ci,co)+" noites)\nHóspedes: "+pax+(ex.length?"\n\nTambém gostava de: "+ex.join(", ")+".\nPodem dizer-me o preço destes extras?":""));
     a.setAttribute("aria-disabled","false");
   } else { a.href="#"; a.setAttribute("aria-disabled","true"); }
 }
@@ -656,7 +680,7 @@ document.getElementById("pax").onchange=update;
 document.getElementById("sendWa").addEventListener("click",()=>{
   if(!(ci&&co)) return;
   const ex=chosenExtras();
-  notify("Pedido de reserva pelo site","Entrada "+fmt(ci)+" · Saída "+fmt(co)+" ("+nights(ci,co)+" noites) · "+document.getElementById("pax").value+" hóspedes"+(ex.length?" · Extras: "+ex.join(", "):""));
+  notify("Pedido de reserva pelo site"+(LANG==="en"?" (EN)":""),"Entrada "+fmt(ci)+" · Saída "+fmt(co)+" ("+nights(ci,co)+" noites) · "+document.getElementById("pax").value+" hóspedes"+(ex.length?" · Extras: "+ex.join(", "):""));
 });
 document.getElementById("prev").onclick=()=>{start=Math.max(0,start-1);render();};
 document.getElementById("next").onclick=()=>{start=Math.min(12-SHOW,start+1);render();};
@@ -667,7 +691,7 @@ bIn.min=today; bOut.min=addDays(today,1);
 bIn.addEventListener("change",()=>{ if(bIn.value){ bOut.min=addDays(bIn.value,1); if(!bOut.value||bOut.value<=bIn.value) bOut.value=addDays(bIn.value,MIN_NIGHTS);} });
 document.getElementById("bookbar").addEventListener("submit",e=>{
   e.preventDefault();
-  if(!bIn.value||!bOut.value){ bMsg.textContent="Escolhe a entrada e a saída."; bMsg.classList.add("on"); return; }
+  if(!bIn.value||!bOut.value){ bMsg.textContent=T("Escolhe a entrada e a saída."); bMsg.classList.add("on"); return; }
   bMsg.classList.remove("on");
   document.getElementById("pax").value=document.getElementById("bPax").value;
   const err=check(bIn.value,bOut.value);
@@ -675,15 +699,15 @@ document.getElementById("bookbar").addEventListener("submit",e=>{
   const m0=new Date(), t=new Date(bIn.value+"T12:00:00");
   start=Math.max(0,Math.min(12-SHOW,(t.getFullYear()-m0.getFullYear())*12+t.getMonth()-m0.getMonth()));
   update(); render(); if(!err) feliz(document.getElementById("bbBtn"));
-  document.getElementById("msg").textContent = err ? err : "Datas livres. Escolhe os extras, se quiseres, e carrega em «Pedir reserva».";
+  document.getElementById("msg").textContent = err ? err : T("Datas livres. Escolhe os extras, se quiseres, e carrega em «Pedir reserva».");
   document.getElementById("disponibilidade").scrollIntoView({behavior:RM?"auto":"smooth"});
 });
 
 fetch("availability.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
   (j.blocked||[]).forEach(([a,b])=>{for(let d=a; d<b; d=addDays(d,1)) busy.add(d);});
-  if(j.updated){const u=new Date(j.updated); document.getElementById("updated").textContent="Atualizado a "+u.toLocaleDateString("pt-PT")+" às "+u.toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit"});}
+  if(j.updated){const u=new Date(j.updated); document.getElementById("updated").textContent=(LANG==="en"?"Updated ":"Atualizado a ")+u.toLocaleDateString(LOC)+(LANG==="en"?" at ":" às ")+u.toLocaleTimeString(LOC,{hour:"2-digit",minute:"2-digit"});}
   render();
-}).catch(()=>{document.getElementById("updated").textContent="Não foi possível ler o calendário. Pergunta-nos pelo WhatsApp."; render();});
+}).catch(()=>{document.getElementById("updated").textContent=T("Não foi possível ler o calendário. Pergunta-nos pelo WhatsApp."); render();});
 </script>
 </body>
 </html>
