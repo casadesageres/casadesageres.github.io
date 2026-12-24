@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casa de Sá · casa de pedra em Covide, Gerês</title>
+<meta name="description" content="Casa de pedra para até 8 pessoas em Covide, Terras de Bouro, no Parque Nacional da Peneda-Gerês. Reserva direta com 10% de desconto. AL n.º 174389/AL.">
+<meta property="og:title" content="Casa de Sá · Gerês">
+<meta property="og:description" content="Casa de pedra para até 8 pessoas em Covide, no Gerês. Reserva direta com 10% de desconto.">
+<meta property="og:image" content="https://casadesageres.github.io/img/fachada.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pedra:#4a4741; --pedra-esc:#2e2c28; --musgo:#4f6b3a; --musgo-esc:#3d5530;
+  --madeira:#8a5a33; --papel:#f6f1e7; --papel2:#ece4d3; --linha:#d9cfbb;
+  --livre:#e7efd9; --ocupado:#e6ddd0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--pedra-esc);background:var(--papel);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:"Crimson Text",Georgia,serif;font-weight:600;line-height:1.15;margin:0 0 .4em}
+h2{font-size:clamp(1.9rem,4vw,2.6rem)}
+h3{font-size:1.35rem}
+a{color:var(--musgo-esc)}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+section{padding:72px 0}
+.lead{font-size:1.12rem;max-width:60ch}
+.muted{color:#6b665d}
+
+/* topo */
+header.top{position:sticky;top:0;z-index:20;background:rgba(246,241,231,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--linha)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.logo{font-family:"Crimson Text",Georgia,serif;font-size:1.5rem;font-weight:600;text-decoration:none;color:var(--pedra-esc)}
+nav.menu{display:flex;gap:22px;font-size:.95rem}
+nav.menu a{text-decoration:none;color:var(--pedra)}
+nav.menu a:hover{color:var(--musgo-esc)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;font-size:.98rem;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn-wa{background:var(--musgo);color:#fff}
+.btn-wa:hover{background:var(--musgo-esc)}
+.btn-ghost{background:transparent;color:var(--pedra-esc);border:1.5px solid var(--pedra-esc)}
+.btn-ghost:hover{background:var(--pedra-esc);color:#fff}
+.btn svg{width:18px;height:18px;flex:none}
+@media (max-width:760px){nav.menu{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:min(86vh,760px);display:flex;align-items:flex-end;color:#fff;padding:0}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.62) 100%)}
+.hero .wrap{position:relative;z-index:1;padding-bottom:56px;padding-top:120px;width:100%}
+.hero h1{font-size:clamp(2.8rem,8vw,5rem);margin-bottom:.15em}
+.hero p{font-size:1.2rem;max-width:40ch;margin:0 0 26px}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn-ghost{color:#fff;border-color:#fff}
+.hero .btn-ghost:hover{background:#fff;color:var(--pedra-esc)}
+.tag{display:inline-block;background:#f3e3b8;color:#5a3d16;font-weight:600;font-size:.85rem;padding:5px 12px;border-radius:999px;margin-bottom:16px}
+
+/* factos */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:30px}
+.fact{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:18px}
+.fact b{display:block;font-size:1.05rem;margin-bottom:2px}
+.fact span{color:#6b665d;font-size:.95rem}
+
+/* galeria */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:10px;margin-top:26px}
+.gallery button{padding:0;border:0;background:#ddd;border-radius:10px;overflow:hidden;cursor:zoom-in}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.gallery button:hover img{transform:scale(1.04)}
+.gallery .big{grid-column:span 2;grid-row:span 2}
+.gallery .wide{grid-column:span 2}
+@media (max-width:760px){.gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}}
+.lightbox{position:fixed;inset:0;background:rgba(20,18,16,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.lightbox.on{display:flex}
+.lightbox img{max-height:88vh;max-width:94vw;border-radius:8px}
+.lightbox button{position:absolute;background:rgba(255,255,255,.14);color:#fff;border:0;width:48px;height:48px;border-radius:50%;font-size:1.6rem;cursor:pointer}
+.lb-x{top:16px;right:16px}.lb-p{left:16px;top:50%}.lb-n{right:16px;top:50%}
+
+/* espaços */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+@media (max-width:860px){.cols{grid-template-columns:1fr}}
+ul.list{list-style:none;padding:0;margin:0}
+ul.list li{padding:10px 0;border-bottom:1px solid var(--linha)}
+ul.list li:last-child{border:0}
+
+/* calendário */
+#disponibilidade{background:var(--papel2)}
+.cal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0 14px;flex-wrap:wrap}
+.cal-nav button{background:#fff;border:1px solid var(--linha);border-radius:999px;width:40px;height:40px;font-size:1.1rem;cursor:pointer}
+.cal-nav button:disabled{opacity:.35;cursor:default}
+.months{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.month{background:#fff;border-radius:14px;padding:16px;border:1px solid var(--linha)}
+.month h4{margin:0 0 10px;font-family:"Crimson Text",Georgia,serif;font-size:1.25rem;font-weight:600}
+.grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.grid7 .dow{font-size:.72rem;color:#8a8478;padding-bottom:4px}
+.day{border:0;background:var(--livre);border-radius:6px;height:36px;font:inherit;font-size:.9rem;cursor:pointer;color:var(--pedra-esc)}
+.day:hover{outline:2px solid var(--musgo)}
+.day.busy{background:var(--ocupado);color:#a39a8b;text-decoration:line-through;cursor:not-allowed}
+.day.past{background:transparent;color:#c3bcae;cursor:default}
+.day.empty{background:transparent;cursor:default}
+.day.sel{background:var(--musgo);color:#fff}
+.day.range{background:#b9cc9c}
+.day.co{background:var(--livre)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.88rem;margin-top:14px;color:#6b665d}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.book{margin-top:22px;background:#fff;border:1px solid var(--linha);border-radius:14px;padding:20px;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:14px;align-items:end}
+.book label{font-size:.85rem;color:#6b665d;display:block;margin-bottom:4px}
+.book .val{font-weight:600;font-size:1.05rem;min-height:1.6em}
+.book select{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--linha);background:#fff}
+.book .btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+@media (max-width:760px){.book{grid-template-columns:1fr 1fr}.book .btn{grid-column:span 2;justify-content:center}}
+.msg{font-size:.9rem;color:#8a4b2a;margin-top:10px;min-height:1.2em}
+
+/* perto */
+.near{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:26px}
+.near div{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:16px}
+.near b{display:block}
+.near span{font-size:.92rem;color:#6b665d}
+.mapcard{margin-top:30px;display:grid;grid-template-columns:1.1fr 1fr;gap:0;background:var(--pedra-esc);color:#f3ecdd;border-radius:18px;overflow:hidden}
+.mapcard img{width:100%;height:100%;object-fit:cover;min-height:260px}
+.mapcard .in{padding:30px}
+.mapcard .btn{background:#f3e3b8;color:#4a3214}
+@media (max-width:760px){.mapcard{grid-template-columns:1fr}}
+
+/* contactos */
+.contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:24px}
+.contacts a{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--linha);border-radius:14px;padding:16px;text-decoration:none;color:var(--pedra-esc)}
+.contacts svg{width:26px;height:26px;flex:none;color:var(--musgo)}
+.contacts small{display:block;color:#6b665d}
+
+footer{background:var(--pedra-esc);color:#d8d0c0;padding:34px 0;font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer a{color:#f3ecdd}
+.lre{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#1d1d1b;padding:6px 12px;border-radius:6px;text-decoration:none;font-weight:600;font-size:.85rem}
+.lre svg{width:18px;height:18px}
+
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--musgo);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.wa-float svg{width:30px;height:30px;color:#fff}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#">Casa de Sá</a>
+    <nav class="menu" aria-label="Secções">
+      <a href="#casa">A casa</a>
+      <a href="#fotos">Fotografias</a>
+      <a href="#disponibilidade">Disponibilidade</a>
+      <a href="#perto">Perto da casa</a>
+      <a href="#contactos">Contactos</a>
+    </nav>
+    <a class="btn btn-wa" href="#disponibilidade">Reservar</a>
+  </div>
+</header>
+
+<section class="hero">
+  <img src="img/fachada.jpg" alt="Fachada de pedra da Casa de Sá, com portas de madeira e flores">
+  <div class="wrap">
+    <span class="tag">Reserva direta · 10% de desconto com o código MAPA</span>
+    <h1>Casa de Sá</h1>
+    <p>Uma casa de pedra em Covide, no coração do Parque Nacional da Peneda-Gerês. Até 8 pessoas.</p>
+    <div class="actions">
+      <a class="btn btn-wa" href="#disponibilidade">Ver datas livres</a>
+      <a class="btn btn-ghost" href="https://claude.ai/artifact/U56wrGgTTH3eAsoFCLG14e" target="_blank" rel="noopener">Abrir o mapa encantado</a>
+    </div>
+  </div>
+</section>
+
+<section id="casa">
+  <div class="wrap">
+    <h2>A casa</h2>
+    <p class="lead">Granito, madeira e uma lareira para as noites frias da serra. A Casa de Sá fica no Lugar de Sá, em Covide, a dois passos do trilho da Cidade da Calcedónia e a poucos minutos das cascatas e albufeiras do Gerês.</p>
+    <div class="facts">
+      <div class="fact"><b>Até 8 pessoas</b><span>2 quartos de casal, 1 quarto com 2 camas individuais e sofá-cama</span></div>
+      <div class="fact"><b>2 casas de banho</b><span>com duche</span></div>
+      <div class="fact"><b>Lareira</b><span>na sala, para aquecer a casa</span></div>
+      <div class="fact"><b>Cozinha equipada</b><span>e mesa grande para jantares em grupo</span></div>
+      <div class="fact"><b>Sala de jogos</b><span>matraquilhos, setas e jogos de tabuleiro</span></div>
+      <div class="fact"><b>Wi-Fi e TV</b><span>Wi-Fi em toda a casa e TV nos quartos</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="fotos" style="padding-top:0">
+  <div class="wrap">
+    <h2>Fotografias</h2>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+<section id="disponibilidade">
+  <div class="wrap">
+    <h2>Disponibilidade</h2>
+    <p class="lead">Escolhe o dia de entrada e o dia de saída. O pedido segue pelo WhatsApp com as datas e o código MAPA, e confirmamos a reserva e o preço por lá.</p>
+    <div class="cal-head">
+      <span class="muted" id="updated"></span>
+      <div class="cal-nav"><button id="prev" aria-label="Meses anteriores">‹</button> <button id="next" aria-label="Meses seguintes">›</button></div>
+    </div>
+    <div class="months" id="months"></div>
+    <div class="legend">
+      <span><i style="background:var(--livre)"></i>Livre</span>
+      <span><i style="background:var(--ocupado)"></i>Ocupado</span>
+      <span><i style="background:var(--musgo)"></i>A tua escolha</span>
+    </div>
+    <div class="book">
+      <div><label>Entrada</label><div class="val" id="vIn">—</div></div>
+      <div><label>Saída</label><div class="val" id="vOut">—</div></div>
+      <div><label for="pax">Pessoas</label>
+        <select id="pax"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+      <a class="btn btn-wa" id="sendWa" href="#" target="_blank" rel="noopener" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Pedir reserva</a>
+    </div>
+    <div class="msg" id="msg" role="status"></div>
+  </div>
+</section>
+
+<section id="perto">
+  <div class="wrap">
+    <h2>Perto da casa</h2>
+    <p class="lead">Tempos aproximados de carro a partir da Casa de Sá.</p>
+    <div class="near">
+      <div><b>Cantinho do Antigamente</b><span>restaurante a 1 min</span></div>
+      <div><b>Bom Jesus das Mós</b><span>≈ 10 min (2 km)</span></div>
+      <div><b>Albufeira da Caniçada</b><span>≈ 10 min (11 km)</span></div>
+      <div><b>Fenda da Calcedónia</b><span>≈ 15 min (8 km)</span></div>
+      <div><b>São Bento da Porta Aberta</b><span>≈ 15 min (11 km)</span></div>
+      <div><b>Termas do Gerês</b><span>≈ 20 min (17 km)</span></div>
+      <div><b>Mata da Albergaria</b><span>≈ 20 min (14 km)</span></div>
+      <div><b>Termas de Lóbios</b><span>≈ 30 min pela estrada romana</span></div>
+    </div>
+    <div class="mapcard">
+      <img src="img/vale-p.jpg" alt="Vale de Covide com a serra ao fundo">
+      <div class="in">
+        <h3>O Gerês de Sá · mapa encantado</h3>
+        <p>Cascatas, miradouros, aldeias e lendas da serra num mapa interativo feito para os hóspedes da casa.</p>
+        <a class="btn" href="https://claude.ai/artifact/U56wrGgTTH3eAsoFCLG14e" target="_blank" rel="noopener">Abrir o mapa</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contactos" style="background:var(--papel2)">
+  <div class="wrap">
+    <h2>Contactos</h2>
+    <p class="lead">Check-in a partir das 17h00 · check-out até às 11h00.</p>
+    <div class="contacts">
+      <a href="#" id="waContact" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span>WhatsApp<small>+351 923 125 413</small></span></a>
+      <a href="https://www.instagram.com/casadesageres/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>Instagram<small>@casadesageres</small></span></a>
+      <a href="https://www.facebook.com/profile.php?id=61590605039819" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8V6.5c0-.8.2-1.3 1.4-1.3H17V2.2c-.3 0-1.3-.2-2.5-.2C12 2 10.5 3.5 10.5 6.2V8H8v3.2h2.5V22H14V11.2h2.7L17 8h-3z"/></svg><span>Facebook<small>Casa de Sá</small></span></a>
+      <a href="mailto:casadesageres@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email<small>casadesageres@gmail.com</small></span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>Casa de Sá · Lugar de Sá, Covide, Terras de Bouro<br>Alojamento Local n.º 174389/AL</div>
+    <a class="lre" href="https://www.livroreclamacoes.pt/Inicio/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h5"/></svg>Livro de Reclamações</a>
+  </div>
+</footer>
+
+<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Falar connosco pelo WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Fotografia">
+  <button class="lb-x" aria-label="Fechar">×</button>
+  <button class="lb-p" aria-label="Anterior">‹</button>
+  <img alt="">
+  <button class="lb-n" aria-label="Seguinte">›</button>
+</div>
+
+<script>
+const PHONE = "351923125413";
+const wa = t => "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(t);
+const GENERIC = "Olá! Vi o site da Casa de Sá e gostava de saber a disponibilidade e o preço, com o código MAPA (10% de desconto).";
+document.getElementById("waContact").href = wa(GENERIC);
+document.getElementById("waFloat").href = wa(GENERIC);
+
+/* Galeria */
+const PHOTOS = [
+  ["sala","Sala com lareira e sofás","big"],
+  ["mesa","Mesa de jantar e cozinha",""],
+  ["cozinha","Cozinha equipada",""],
+  ["quarto1","Quarto de casal","wide"],
+  ["quarto2","Quarto de casal",""],
+  ["quarto3","Quarto com duas camas",""],
+  ["jogos","Sala de jogos com matraquilhos","wide"],
+  ["wc","Casa de banho",""],
+  ["vista","Vista sobre os telhados de Covide",""],
+  ["aldeia","A aldeia de Covide vista do alto","wide"],
+  ["fachada2","Fachada da Casa de Sá",""],
+  ["vale","O vale de Covide",""]
+];
+const g = document.getElementById("gallery");
+PHOTOS.forEach((p,i)=>{
+  const b=document.createElement("button"); b.className=p[2]; b.setAttribute("aria-label","Ver fotografia: "+p[1]);
+  b.innerHTML='<img loading="lazy" src="img/'+p[0]+'-p.jpg" alt="'+p[1]+'">';
+  b.onclick=()=>openLb(i); g.appendChild(b);
+});
+const lb=document.getElementById("lb"), lbImg=lb.querySelector("img"); let cur=0;
+function openLb(i){cur=(i+PHOTOS.length)%PHOTOS.length; lbImg.src="img/"+PHOTOS[cur][0]+".jpg"; lbImg.alt=PHOTOS[cur][1]; lb.classList.add("on"); lb.querySelector(".lb-x").focus();}
+lb.querySelector(".lb-x").onclick=()=>lb.classList.remove("on");
+lb.querySelector(".lb-p").onclick=()=>openLb(cur-1);
+lb.querySelector(".lb-n").onclick=()=>openLb(cur+1);
+lb.onclick=e=>{if(e.target===lb) lb.classList.remove("on");};
+document.addEventListener("keydown",e=>{if(!lb.classList.contains("on"))return; if(e.key==="Escape")lb.classList.remove("on"); if(e.key==="ArrowLeft")openLb(cur-1); if(e.key==="ArrowRight")openLb(cur+1);});
+
+/* Calendário */
+const MIN_NIGHTS = 2, SHOW = 3, AHEAD = 14;
+const iso = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const fmt = s => s.slice(8,10)+"/"+s.slice(5,7)+"/"+s.slice(0,4);
+const addDays = (s,n) => {const d=new Date(s+"T12:00:00"); d.setDate(d.getDate()+n); return iso(d);};
+const today = iso(new Date());
+let busy = new Set(), start = 0, ci = null, co = null;
+
+function nightBusy(s){return busy.has(s);}
+function rangeFree(a,b){for(let d=a; d<b; d=addDays(d,1)) if(nightBusy(d)) return false; return true;}
+
+function render(){
+  const box=document.getElementById("months"); box.innerHTML="";
+  const base=new Date(); base.setDate(1);
+  for(let m=0;m<SHOW;m++){
+    const first=new Date(base.getFullYear(), base.getMonth()+start+m, 1);
+    const div=document.createElement("div"); div.className="month";
+    const mn=first.toLocaleDateString("pt-PT",{month:"long"}); div.innerHTML="<h4>"+mn.charAt(0).toUpperCase()+mn.slice(1)+" "+first.getFullYear()+"</h4>";
+    const grid=document.createElement("div"); grid.className="grid7";
+    ["S","T","Q","Q","S","S","D"].forEach(d=>{const e=document.createElement("div");e.className="dow";e.textContent=d;grid.appendChild(e);});
+    const off=(first.getDay()+6)%7;
+    for(let i=0;i<off;i++){const e=document.createElement("span");e.className="day empty";grid.appendChild(e);}
+    const days=new Date(first.getFullYear(), first.getMonth()+1, 0).getDate();
+    for(let d=1; d<=days; d++){
+      const s=iso(new Date(first.getFullYear(), first.getMonth(), d));
+      const b=document.createElement("button"); b.className="day"; b.textContent=d; b.dataset.d=s;
+      if(s<today){b.classList.add("past"); b.disabled=true;}
+      else if(nightBusy(s) && !(ci && !co && s>ci && rangeFree(ci,s))){b.classList.add("busy"); b.disabled=true; b.title="Ocupado";}
+      if(ci===s || co===s) b.classList.add("sel");
+      if(ci && co && s>ci && s<co) b.classList.add("range");
+      b.onclick=()=>pick(s);
+      grid.appendChild(b);
+    }
+    div.appendChild(grid); box.appendChild(div);
+  }
+  document.getElementById("prev").disabled = start<=0;
+  document.getElementById("next").disabled = start>=12-SHOW;
+}
+function pick(s){
+  const msg=document.getElementById("msg"); msg.textContent="";
+  if(!ci || co || s<=ci){ if(nightBusy(s)) return; ci=s; co=null; }
+  else {
+    if(!rangeFree(ci,s)){ msg.textContent="Há noites ocupadas entre essas datas. Escolhe outra saída."; return; }
+    const n=(new Date(s)-new Date(ci))/864e5;
+    if(n<MIN_NIGHTS){ msg.textContent="A estadia mínima é de "+MIN_NIGHTS+" noites."; return; }
+    co=s;
+  }
+  update(); render();
+}
+function update(){
+  document.getElementById("vIn").textContent = ci?fmt(ci):"—";
+  document.getElementById("vOut").textContent = co?fmt(co):"—";
+  const a=document.getElementById("sendWa");
+  if(ci && co){
+    const n=(new Date(co)-new Date(ci))/864e5;
+    const pax=document.getElementById("pax").value;
+    a.href=wa("Olá! Vi o site da Casa de Sá e gostava de reservar com o código MAPA (10% de desconto).\nEntrada: "+fmt(ci)+"\nSaída: "+fmt(co)+" ("+n+" noites)\nPessoas: "+pax);
+    a.setAttribute("aria-disabled","false");
+  } else { a.href="#"; a.setAttribute("aria-disabled","true"); }
+}
+document.getElementById("pax").onchange=update;
+document.getElementById("prev").onclick=()=>{start=Math.max(0,start-1);render();};
+document.getElementById("next").onclick=()=>{start=Math.min(12-SHOW,start+1);render();};
+
+fetch("availability.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
+  (j.blocked||[]).forEach(([a,b])=>{for(let d=a; d<b; d=addDays(d,1)) busy.add(d);});
+  if(j.updated){const u=new Date(j.updated); document.getElementById("updated").textContent="Atualizado a "+u.toLocaleDateString("pt-PT")+" às "+u.toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit"});}
+  render();
+}).catch(()=>{document.getElementById("updated").textContent="Não foi possível ler o calendário. Pergunta-nos pelo WhatsApp."; render();});
+</script>
+</body>
+</html>
