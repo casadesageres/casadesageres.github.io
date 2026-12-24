@@ -290,7 +290,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#211810;font-family:"E
 #bookSign b{display:block;font-size:14.5px;font-style:italic;font-weight:600;letter-spacing:.2px}
 #bookSign span{display:block;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#8e2a1c;margin-top:1px}
 #bookSign em{display:block;font-style:normal;font-size:9.5px;letter-spacing:.6px;color:#7a5a3a;margin-top:2px}
-#bookSign:hover{background:linear-gradient(#fbf2dd,#efdfbb)}
+#bookSign:hover{background:linear-gradient(#fbf2dd,#efdfbb)} #bookSign b .mf{display:inline-block;text-transform:none;font-size:inherit;letter-spacing:inherit;color:inherit;margin:0;animation:mf .6s cubic-bezier(.2,.8,.2,1) both} @keyframes mf{0%{opacity:0;transform:translateY(.55em) rotateX(90deg);filter:blur(3px)}100%{opacity:1;transform:none;filter:none}}
 @media (max-width:700px){#bookSign{top:58px;left:20px;padding:5px 10px 4px}#bookSign b{font-size:13px}#bookSign span{font-size:10px}}
 </style>
 </head>
@@ -310,7 +310,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#211810;font-family:"E
  <div class="nav"><button class="prev">‹ anterior</button><button class="next">seguinte ›</button></div>
 </aside>
 
-<button id="book" type="button">Reservar a Casa de Sá</button><a id="bookSign" href="#" aria-label="Reserva já com 10% de desconto"><i></i><b>Reserva já com 10% de desconto</b><span>código MAPA · WhatsApp</span><em>AL n.º 174389/AL</em></a><div id="ctl">
+<button id="book" type="button">Reservar a Casa de Sá</button><a id="bookSign" href="#" aria-label="Reserva já com 10% de desconto"><i></i><b>Reserva já com 10% de desconto</b><span>código MAPA · WhatsApp</span></a><div id="ctl">
  <button class="r" id="zin" aria-label="Aproximar">+</button>
  <button class="r" id="zout" aria-label="Afastar">−</button>
  <button class="r" id="reset" aria-label="Ver o mapa todo">⌂</button>
@@ -1473,7 +1473,7 @@ function poemOpen(P){let o=document.getElementById("bookv");if(!o){o=document.cr
  o.querySelector(".x").onclick=()=>o.classList.remove("on");o.classList.add("on")}
 function waLink(){const en=LANG==="en";const t=en?"Hello! I found the enchanted map of Gerês and would like to book Casa de Sá with the code MAPA (10% off). Dates: ":"Olá! Vi o mapa encantado do Gerês e gostava de reservar a Casa de Sá com o código MAPA (10% de desconto). Datas: ";return "https://wa.me/351923125413?text="+encodeURIComponent(t)}
 function bookOpen(){window.open(waLink(),"_blank","noopener")}
-document.getElementById("bookSign").addEventListener("click",e=>{e.preventDefault();bookOpen()});
+document.getElementById("bookSign").addEventListener("click",e=>{e.preventDefault();bookOpen();const b=e.currentTarget.querySelector("b"),t=LANG==="en"?"Be happy":"Ser feliz";if(matchMedia("(prefers-reduced-motion: reduce)").matches){b.textContent=t;return}b.innerHTML=[...t].map((c,i)=>`<span class="mf" style="animation-delay:${i*55}ms">${c===" "?"&nbsp;":c}</span>`).join("")});
 function bookOpenOld(){let o=document.getElementById("bookv");const en=LANG==="en";if(!o){o=document.createElement("div");o.id="bookv";document.body.appendChild(o);o.addEventListener("click",e=>{if(e.target===o)o.classList.remove("on")})}
  o.innerHTML=`<div class="bx card" role="dialog" aria-label="${en?"Book Casa de Sá":"Reservar a Casa de Sá"}"><button class="x" aria-label="${en?"Close":"Fechar"}">×</button><img class="cv" src="img/cartao2.jpg" alt="Casa de Sá · ${en?"Local lodging":"Alojamento local"} · Gerês"><div class="cb"><div class="ct">${BOOK.map(([u,ic,t,lb])=>`<a href="${u}" target="_blank" rel="noopener" aria-label="${lb} ${t}">${ic}<span>${en&&EN[t]?EN[t]:t}</span></a>`).join("")}</div></div></div>`;
  o.querySelector(".x").onclick=()=>o.classList.remove("on");o.classList.add("on")}
