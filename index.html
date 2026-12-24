@@ -39,6 +39,8 @@ header.top.solid{background:rgba(244,242,237,.96);backdrop-filter:blur(6px);colo
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
 .logo{display:inline-flex;align-items:center;gap:10px;font-family:"Crimson Text",Georgia,serif;font-size:1.6rem;font-weight:600;text-decoration:none;color:inherit}
 .logo img{filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
+.logo{white-space:nowrap}
+@media (max-width:460px){.logo{font-size:1.3rem;gap:7px}.logo img{width:32px;height:auto}.top .btn-line{padding:9px 12px}.top .btn-line .ic{display:none}}
 nav.menu{display:flex;gap:26px;font-size:.96rem}
 nav.menu a{text-decoration:none;color:inherit;opacity:.92;display:inline-flex;align-items:center;gap:7px}
 nav.menu .ic,.btn-line .ic{height:22px;width:auto;flex:none;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.25))}
@@ -224,6 +226,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 .musica svg{width:18px;height:18px;color:#8e2a1c}
 @media (max-width:600px){.musica span{display:none}.musica{padding:12px}}
 .musica.mini span{display:none}.musica.mini{padding:12px}
+@media (max-width:760px){.musica:not(.mini){display:none}.lang{margin-right:8px;padding:5px 8px}}
 .musica-box{position:fixed;left:18px;bottom:76px;z-index:31;width:320px;max-width:calc(100vw - 36px);background:#f6eed8;border:1.5px solid #6b4e35;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.3);overflow:hidden}
 .mb-top{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 10px;font-size:.85rem;color:#3a2414}
 .mb-top button{border:0;background:none;font-size:1.4rem;line-height:1;color:#3a2414}
