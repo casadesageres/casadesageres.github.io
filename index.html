@@ -325,6 +325,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 .bp-est{margin:18px 0 0;padding:14px 0;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 18px}
+.bp-est[hidden]{display:none}
 .bp-est b{font-family:"Crimson Text",Georgia,serif;font-weight:600;font-size:1.5rem;color:var(--granito)}
 .bp-est .det{font-size:.9rem;color:var(--pedra)}
 .bp-est .nota{flex-basis:100%;font-size:.8rem;color:var(--pedra)}
@@ -978,8 +979,13 @@ function render(){
   document.getElementById("bNext").disabled = start>=12-nMonths();
 }
 function pick(s){
-  if(!ci || co || s<=ci){ if(nightBusy(s)) return; ci=s; co=null; stat(T("Agora escolha o dia de saída")); }
-  else { const e=check(ci,s); if(e){ stat(e,true); return; } co=s; stat(fmt(ci)+" — "+fmt(co)+" · "+nTxt(nights(ci,co))); }
+  if(!ci || co || s<=ci){ if(nightBusy(s)) return; ci=s; co=null; stat((LANG==="en"?"Check-in ":"Entrada ")+fmt(ci)+(LANG==="en"?" · now choose the check-out day":" · agora escolha o dia de saída")); }
+  else {
+    const e=check(ci,s);
+    if(e && !rangeFree(ci,s) && !nightBusy(s)){ ci=s; co=null; stat((LANG==="en"?"Check-in ":"Entrada ")+fmt(ci)+(LANG==="en"?" · now choose the check-out day":" · agora escolha o dia de saída")); update(); render(); return; }
+    if(e){ stat(e,true); return; }
+    co=s; stat(fmt(ci)+" — "+fmt(co)+" · "+nTxt(nights(ci,co)));
+  }
   update(); render();
 }
 function waText(){
@@ -1015,7 +1021,7 @@ document.getElementById("topBook").addEventListener("click",e=>{ e.preventDefaul
 document.getElementById("bookbar").addEventListener("submit",e=>{
   e.preventDefault();
   if(!(ci&&co)){ openPanel(); stat(ci?T("Agora escolha o dia de saída"):T("Escolha o dia de entrada"),true); return; }
-  window.open(wa(waText()),"_blank","noopener");
+  { const u=wa(waText()); let w=null; try{ w=window.open(u,"_blank"); }catch(e){} if(!w) location.href=u; }
   const ex=chosenExtras();
   notify("Pedido de reserva pelo site"+(LANG==="en"?" (EN)":""),"Entrada "+fmt(ci)+" · Saída "+fmt(co)+" ("+nights(ci,co)+" noites) · "+bPax.value+" hóspedes"+(+bPets.value?" · Animais: "+bPets.value:"")+" · Estimativa: "+estTxt(estimativa(ci,co,+bPets.value))+(ex.length?" · Extras: "+ex.join(", "):""));
   feliz(bbBtn);
