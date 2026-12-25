@@ -473,6 +473,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 .precos p{font-size:.85rem;color:var(--pedra);margin:10px 0 0;line-height:1.5}
 .hero .desde{white-space:nowrap}
 @media (max-width:600px){.precos dl{grid-template-columns:1fr}}
+/* Barra fixa de reserva no telemóvel */
+.sticky-book{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fbf6ea;border-top:1px solid #d9c9a8;box-shadow:0 -6px 20px rgba(40,25,10,.15)}
+.sticky-book[hidden]{display:none}
+.sticky-book div{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.sticky-book b{font:600 1.15rem "Crimson Text",Georgia,serif;white-space:nowrap}
+.sticky-book span{font-size:.8rem;color:var(--pedra);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sticky-book .btn{padding:13px 18px;white-space:nowrap}
+@media (min-width:761px){.sticky-book{display:none!important}}
+body.has-sb .wa-float{display:none}
+@media (max-width:760px){body.has-sb footer{padding-bottom:120px}}
 /* Renovação: duas letras, mais espaço, linhas finas, uma só cor de destaque */
 :root{--lacre:#8e2a1c;--lacre-esc:#6f1f14;--lacre-claro:#f3e4dd}
 a{color:var(--lacre)}
@@ -734,6 +744,7 @@ h2{letter-spacing:.01em;margin-bottom:.5em}
   </div>
 </section>
 
+<div class="sticky-book" id="stickyBook" hidden><div><b id="sbTot"></b><span id="sbDat"></span></div><button type="button" class="btn btn-lacre" onclick="pedirReserva()" id="sbBtn">Pedir reserva</button></div>
 <footer>
   <div class="wrap">
     <div>Casa de Sá · Lugar de Sá, Covide, Terras de Bouro<br>Alojamento Local n.º 174389/AL</div>
@@ -1034,7 +1045,10 @@ function update(){
       : nTxt(e.n)+(e.ext?" (com "+e.ext+(e.ext>1?" pessoas extra":" pessoa extra")+")":"")+" + limpeza "+eur(LIMPEZA)+(e.taxa?" + taxa turística "+eur(e.taxa):"")+(pets?" · animais: caução sob consulta":"");
     bEst.innerHTML='<button type="button" class="btn btn-lacre bp-go" onclick="pedirReserva()">'+(LANG==="en"?"Request booking on WhatsApp":"Pedir reserva pelo WhatsApp")+'</button><span>'+(LANG==="en"?"Estimated total":"Total estimado")+' <b>'+estTxt(e)+'</b></span><span class="det">'+det+'</span><span class="nota">'+(LANG==="en"?"Indicative price, extras not included. The manager confirms the final price on WhatsApp.":"Valor indicativo, sem extras. O gestor confirma o preço final pelo WhatsApp.")+'</span>';
     bEst.hidden=false;
-  } else bEst.hidden=true;
+    document.getElementById("sbTot").textContent=estTxt(e);
+    document.getElementById("sbDat").textContent=fmt(ci).slice(0,5)+" — "+fmt(co).slice(0,5)+" · "+nTxt(e.n)+" · "+bPax.value+(LANG==="en"?" guests":" pessoas");
+    document.getElementById("stickyBook").hidden=false; document.body.classList.add("has-sb");
+  } else { bEst.hidden=true; document.getElementById("stickyBook").hidden=true; document.body.classList.remove("has-sb"); }
   document.getElementById("qIn").textContent = ci?fmt(ci):T("Entrada");
   document.getElementById("qOut").textContent = co?fmt(co):T("Saída");
   document.getElementById("qIn").classList.toggle("ph",!ci); document.getElementById("qOut").classList.toggle("ph",!co);
