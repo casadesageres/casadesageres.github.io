@@ -711,9 +711,16 @@ document.getElementById("topBook").addEventListener("click",e=>feliz(e.currentTa
 /* Música: as Cantadeiras do Campo do Gerês, no leitor do YouTube */
 const mBtn=document.getElementById("musica"), baldia=document.getElementById("baldia");
 const mIcon=mBtn.querySelector("svg").innerHTML, pIcon='<rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/>';
-mBtn.addEventListener("click",()=>{ if(baldia.paused){ const p=document.getElementById("poema"); if(p&&!p.paused) p.pause(); baldia.play().catch(()=>{}); } else baldia.pause(); });
-baldia.addEventListener("play",()=>{ mBtn.setAttribute("aria-pressed","true"); mBtn.querySelector("svg").innerHTML=pIcon; });
-["pause","ended"].forEach(ev=>baldia.addEventListener(ev,()=>{ mBtn.setAttribute("aria-pressed","false"); mBtn.querySelector("svg").innerHTML=mIcon; }));
+/* Um só botão: as Cantadeiras e, logo a seguir, o Guardador de Rebanhos dito por Mário Viegas */
+const poemaA=document.getElementById("poema");
+const mSync=()=>{ const on=!baldia.paused||(poemaA&&!poemaA.paused); mBtn.setAttribute("aria-pressed",on?"true":"false"); mBtn.querySelector("svg").innerHTML=on?pIcon:mIcon; };
+mBtn.addEventListener("click",()=>{
+  if(!baldia.paused) baldia.pause();
+  else if(poemaA&&!poemaA.paused) poemaA.pause();
+  else { if(baldia.ended) baldia.currentTime=0; baldia.play().catch(()=>{}); }
+});
+baldia.addEventListener("ended",()=>{ if(poemaA){ poemaA.currentTime=0; poemaA.play().catch(()=>{}); } });
+["play","pause","ended"].forEach(ev=>{ baldia.addEventListener(ev,mSync); if(poemaA) poemaA.addEventListener(ev,mSync); });
 
 /* Avaliações reais do Booking e do Airbnb, a passar no rodapé */
 const REVIEWS=[["Anfitrião sempre disponível para ajudar no que era necessário.", "Claudia", "Booking"], ["A casa fica numa aldeia muito tranquila com pessoas muito simpáticas.", "Laura", "Airbnb"], ["Peaceful village with beautiful views and wonderful restaurants close by.", "Sim", "Booking"], ["Um alojamento muito bonito com um anfitrião muito reativo e amigável. Voltaremos com prazer.", "Lucie", "Airbnb"], ["…local muito tranquilo. Ótimo para descansar.", "Paulo", "Booking"], ["A casa é grande, arrumada, fresca (fomos no verão), tem todos os itens necessários e camas muito confortáveis.", "Laura", "Airbnb"], ["Está tudo perfeito.", "Carolina", "Airbnb"], ["A casa era grande com jogos limpa bonita na natureza", "Smz", "Airbnb"], ["A games room to keep the children occupied. A nice spacious kitchen with a good selection of pots for cooking.", "Sim", "Booking"]];
