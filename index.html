@@ -436,9 +436,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
         <figcaption><b>Termas de Bande</b> <span>· <a href="https://www.tiktok.com/@edgarxinzo/video/7423491886209404192" target="_blank" rel="noopener">vídeo de @edgarxinzo</a></span></figcaption></figure>
       <figure><div class="tt" data-id="7696200636873903392" data-t="Termas de Lóbios"></div>
         <figcaption><b>Termas de Lóbios</b> <span>· <a href="https://www.tiktok.com/@lisettecreuxquette/video/7696200636873903392" target="_blank" rel="noopener">vídeo de @lisettecreuxquette</a></span></figcaption></figure>
-      <figure><div class="tt yts"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/zug1398L7d4?rel=0&playsinline=1" title="A correr pela Fenda da Calcedónia" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+      <figure><div class="tt yts"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/zug1398L7d4?rel=0&playsinline=1&controls=0" title="A correr pela Fenda da Calcedónia" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
         <figcaption><b>Fenda da Calcedónia</b> <span>· vídeo da Casa de Sá</span></figcaption></figure>
-      <figure><div class="tt yts"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/4M5Tk9pHBP4?rel=0&playsinline=1" title="A correr com os garranos no Gerês" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+      <figure><div class="tt yts"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/4M5Tk9pHBP4?rel=0&playsinline=1&controls=0" title="A correr com os garranos no Gerês" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
         <figcaption><b>Com os garranos</b> <span>· vídeo da Casa de Sá</span></figcaption></figure>
     </div>
     <a class="mapcard" style="margin:40px 0 6px" href="mapa/">
@@ -686,7 +686,7 @@ LOOPS.forEach(([f,t0])=>{ const t=T(t0);
 });
 vio.observe(document.getElementById("visitaVid"));
 /* TikTok: o leitor oficial do TikTok, com a capa do próprio vídeo (só carrega quando a secção aparece) */
-document.querySelectorAll(".tt:not(.yts)").forEach(el=>{ el.innerHTML='<iframe loading="lazy" src="https://www.tiktok.com/player/v1/'+el.dataset.id+'?muted=1&rel=0&description=1&music_info=0" title="'+T(el.dataset.t)+'" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>'; });
+document.querySelectorAll(".tt:not(.yts)").forEach(el=>{ el.innerHTML='<iframe loading="lazy" src="https://www.tiktok.com/player/v1/'+el.dataset.id+'?controls=0&play_button=1&description=0&music_info=0&rel=0&closed_caption=0&native_context_menu=0" title="'+T(el.dataset.t)+'" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>'; });
 /* Vídeos do YouTube: só carregam quando se carrega no play */
 document.querySelectorAll(".yt").forEach(el=>{
   const id=el.dataset.id, t=T(el.dataset.t);
