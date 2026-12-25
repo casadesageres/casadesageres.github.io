@@ -337,7 +337,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 
 /* Galeria: separadores por espaço, uma fotografia grande ao centro e uma fila de miniaturas */
 .gv{display:grid;grid-template-areas:"tabs" "main" "th";justify-items:center;gap:12px;margin-top:36px}
-#casa{padding-top:36px}
+#casa{padding-top:48px;padding-bottom:48px}
 .gv-side{display:contents}
 .gv-tabs{grid-area:tabs;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;max-width:100%}
 .gv-tabs button{border:0;background:none;padding:4px 0;font:500 .95rem Figtree,sans-serif;color:var(--pedra);border-bottom:1.5px solid transparent;cursor:pointer;white-space:nowrap}
@@ -525,8 +525,8 @@ h2{letter-spacing:.01em;margin-bottom:.5em}
   <div class="wrap">
     <a class="logo" href="#"><img class="sa" src="img/sa-cursor.svg" alt="" width="36" height="44" title="O Sá, vezeiro">Casa de Sá</a>
     <nav class="menu" aria-label="Secções">
-      <a href="#visita"><span>A casa</span></a>
       <a href="#casa"><span>Fotografias</span></a>
+      <a href="#visita"><span>A casa</span></a>
       <a href="#porta"><span>Gerês</span></a>
       <a href="mapa/"><span>Mapa encantado</span></a>
       <a href="#contactos"><span>Contactos</span></a>
@@ -568,6 +568,14 @@ h2{letter-spacing:.01em;margin-bottom:.5em}
   </div>
 </section>
 
+<section id="casa">
+  <div class="wrap">
+    <h2 class="sr-only">Fotografias</h2>
+    <div class="tri3" id="gallery"></div>
+  </div>
+</section>
+
+
 <section id="visita">
   <div class="wrap visita">
     <div class="phone"><video id="visitaVid" src="vid/visita.mp4" poster="vid/visita.webp" muted playsinline loop preload="none" aria-label="Vídeo de visita à Casa de Sá"></video></div>
@@ -599,14 +607,6 @@ h2{letter-spacing:.01em;margin-bottom:.5em}
         <p>Preços até 4 pessoas; a partir da 5.ª, mais 10 a 15 € por pessoa e por noite. Limpeza 60 € por estadia · taxa turística municipal de 1 € por pessoa e noite, de maio a outubro · animais com caução sob consulta. O preço final é confirmado pelo WhatsApp.</p>
       </div>
     </div>
-  </div>
-</section>
-
-
-<section id="casa">
-  <div class="wrap">
-    <h2 class="sr-only">Fotografias</h2>
-    <div class="tri3" id="gallery"></div>
   </div>
 </section>
 
