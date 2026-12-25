@@ -441,6 +441,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 .band-tk .tk-score{color:rgba(255,255,255,.86);font-size:.9rem;margin-bottom:12px}
 .band-tk .tk-score b{color:#fff}
 @media (max-width:760px){.band{min-height:560px}}
+
+/* Listas longas: mostrar as primeiras e «Ver todos» */
+.is-more{display:none!important}
+.open>.is-more{display:flex!important}
+.rows.open>.is-more{display:block!important}
+.vermais{display:inline-block;margin:14px 0 0;padding:8px 0;border:0;background:none;font:500 .95rem Figtree,sans-serif;color:var(--lacre);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+/* Telemóvel: TikToks numa fila que desliza, botões maiores, vídeo da casa mais pequeno */
+@media (max-width:760px){
+  .tts{display:flex!important;overflow-x:auto;gap:10px;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
+  .tts>figure{flex:0 0 132px;scroll-snap-align:start;margin:0}
+  .visita .phone{max-width:230px}
+}
+@media (max-width:460px){
+  .musica,#langBtn{min-height:44px;justify-content:center;display:inline-flex;align-items:center}
+  .musica{min-width:36px;margin-left:8px}
+  .logo{font-size:.92rem;letter-spacing:.08em}
+}
+.tts figcaption a,.air figcaption a{display:inline-block;padding:4px 0}
 /* Renovação: duas letras, mais espaço, linhas finas, uma só cor de destaque */
 :root{--lacre:#8e2a1c;--lacre-esc:#6f1f14;--lacre-claro:#f3e4dd}
 a{color:var(--lacre)}
@@ -752,6 +770,16 @@ EXTRAS.forEach(x=>{
 const chosenExtras=()=>[...exGrid.querySelectorAll("input:checked")].map(i=>EXTRAS.find(x=>x.id===i.value).nome);
 exGrid.addEventListener("change",()=>update());
 
+
+/* Listas longas: primeiras entradas e «Ver todos» */
+[[".near",6],["#perto .rows",5]].forEach(([sel,n])=>document.querySelectorAll(sel).forEach(box=>{
+  const it=[...box.children].filter(e=>e.tagName==="DIV"); if(it.length<=n+1) return;
+  it.slice(n).forEach(e=>e.classList.add("is-more"));
+  const b=document.createElement("button"); b.type="button"; b.className="vermais";
+  const lab=()=>b.textContent=box.classList.contains("open")?(LANG==="en"?"Show fewer":"Ver menos"):(LANG==="en"?"Show all ("+it.length+")":"Ver todos ("+it.length+")");
+  lab(); b.onclick=()=>{box.classList.toggle("open"); lab();};
+  box.after(b);
+}));
 /* Aviso à proprietária de cada pedido (ntfy.sh; só datas, hóspedes e extras, sem dados pessoais) */
 const NTFY = "https://ntfy.sh/casadesa-reservas-17f02159d5";
 function notify(title, body){
