@@ -284,9 +284,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#211810;font-family:"E
 @media (max-width:700px){#ctl #fs{display:none}#route span{display:none}#route{width:40px;padding:0;justify-content:center}#book{top:12px!important;left:10px}#dial{transform:scale(.72);transform-origin:100% 100%}#map .prb{transition:opacity .3s}#map.lowz .prb{opacity:0;pointer-events:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-iteration-count:1!important;animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 #bookSign{position:fixed;left:30px;top:66px;z-index:9;display:block;text-decoration:none;text-align:center;padding:7px 14px 6px;background:linear-gradient(#f7ecd2,#ead8b0);border:1.5px solid #7a5230;border-radius:6px;box-shadow:0 3px 8px rgba(60,35,15,.28),inset 0 0 0 3px #f7ecd2,inset 0 0 0 4px #b08a55;font-family:"EB Garamond",serif;color:#5a2e16;cursor:pointer}
-#bookSign i{position:absolute;left:0;right:0;top:-12px;height:12px;pointer-events:none}#bookSign s{position:absolute;left:-44px;width:calc(80% + 44px);top:-16px;height:5px;border-radius:0 3px 3px 0;background:linear-gradient(#94683e,#5e3f24);box-shadow:0 2px 3px rgba(40,25,10,.35);pointer-events:none}#bookSign s:after{content:"";position:absolute;right:-3px;top:-2px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#a87a4a,#5e3f24)}
-#bookSign i:before,#bookSign i:after{content:"";position:absolute;top:0;width:2px;height:calc(100% + 3px);background:repeating-linear-gradient(#7a5634 0 3px,#5a3c22 3px 5px);border-radius:1px}#bookSign:after,#bookSign:before{content:"";position:absolute;top:2px;width:5px;height:5px;border-radius:50%;background:#b08a55;box-shadow:0 0 0 1px #5a3c22}#bookSign:before{left:calc(22% - 1.5px)}#bookSign:after{right:calc(22% - 1.5px)}
-#bookSign i:before{left:22%}#bookSign i:after{right:22%}
+#bookSign i{position:absolute;left:0;right:0;top:-12px;height:12px;pointer-events:none}
+#bookSign i:before{content:"";position:absolute;left:50%;top:8px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3d58a,#a9792f 60%,#6b4a1c);box-shadow:0 1.5px 2px rgba(40,25,10,.45)}#bookSign i:after{content:none}#bookSign{padding-top:9px!important}
+
 #bookSign b{display:block;font-size:14.5px;font-style:italic;font-weight:600;letter-spacing:.2px}
 #bookSign span{display:block;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#8e2a1c;margin-top:1px}
 #bookSign em{display:block;font-style:normal;font-size:9.5px;letter-spacing:.6px;color:#7a5a3a;margin-top:2px}
@@ -310,7 +310,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#211810;font-family:"E
  <div class="nav"><button class="prev">‹ anterior</button><button class="next">seguinte ›</button></div>
 </aside>
 
-<a id="bookSign" href="#" aria-label="Reserva já a Casa de Sá"><s aria-hidden="true"></s><i></i><b>Reserva já a Casa de Sá</b></a><div id="ctl">
+<a id="bookSign" href="#" aria-label="Reserva já a Casa de Sá"><i></i><b>Reserva já a Casa de Sá</b></a><div id="ctl">
  <button class="r" id="zin" aria-label="Aproximar">+</button>
  <button class="r" id="zout" aria-label="Afastar">−</button>
  <button class="r" id="reset" aria-label="Ver o mapa todo" title="Ver o mapa todo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.2L20 20"/></svg></button>
