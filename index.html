@@ -22,7 +22,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--granito);background:var(--cal);line-height:1.6;font-size:17px}
-@media (pointer:fine){ body,a,button,select,input,label{cursor:url("img/casa-cursor.png") 16 26, auto} }
+@media (pointer:fine){ body,a,button,select,input,label{cursor:url("img/sa-cursor.png") 14 32, auto} }
 h1,h2,h3{font-family:"Crimson Text",Georgia,serif;font-weight:600;line-height:1.1;margin:0 0 .35em}
 h2{font-size:clamp(2rem,4vw,2.8rem)}
 h3{font-size:1.4rem}
@@ -39,6 +39,7 @@ header.top.solid{background:rgba(244,242,237,.96);backdrop-filter:blur(6px);colo
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
 .logo{display:inline-flex;align-items:center;gap:10px;font-family:"Crimson Text",Georgia,serif;font-size:1.6rem;font-weight:600;text-decoration:none;color:inherit}
 .logo img{filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
+.logo .sa{width:24px;height:auto;margin-left:-4px;transform:translateY(-3px);filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
 .logo{white-space:nowrap;font-family:"Bodoni Moda","Crimson Text",Georgia,serif;font-weight:500;letter-spacing:.01em}
 @media (max-width:460px){.logo{font-size:1.3rem;gap:7px}.logo img{width:32px;height:auto}.top .btn-line{padding:9px 12px}.top .btn-line .ic{display:none}}
 nav.menu{display:flex;gap:22px;font-size:.96rem;flex-shrink:0;white-space:nowrap;margin-left:40px}
@@ -272,7 +273,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 
 <header class="top" id="top">
   <div class="wrap">
-    <a class="logo" href="#"><img src="img/casa-icon.svg" alt="" width="40" height="35">Casa de Sá</a>
+    <a class="logo" href="#"><img src="img/casa-icon.svg" alt="" width="40" height="35">Casa de Sá<img class="sa" src="img/sa-cursor.svg" alt="" width="24" height="29" title="O Sá"></a>
     <nav class="menu" aria-label="Secções">
       <a href="#casa"><span>A casa</span></a>
       <a href="#visita"><span>Por dentro</span></a>
