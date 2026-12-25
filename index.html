@@ -69,7 +69,7 @@ nav.menu a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
 .hero{position:relative;height:min(76svh,700px);min-height:520px;color:#fff;overflow:hidden;padding:0;background:#3c4a35}
 .tri{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1.8fr 1fr;gap:3px;background:#2f2d29}
 .tri video{width:100%;height:100%;object-fit:cover}
-.tri video:nth-child(2){object-position:50% 100%}
+.tri video{object-position:50% 0%}
 @media (max-aspect-ratio:4/5){.tri{grid-template-columns:1fr}.tri video:nth-child(1),.tri video:nth-child(3){display:none}}
 .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,rgba(255,196,120,.10),rgba(60,30,10,.28) 100%),linear-gradient(180deg,rgba(40,24,12,.45) 0%,rgba(40,24,12,0) 26%,rgba(40,24,12,0) 42%,rgba(40,24,12,.66) 100%)}
 .tri video{filter:sepia(.18) saturate(1.08) brightness(.97) contrast(1.02)}
@@ -78,13 +78,16 @@ nav.menu a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
 .hero .sub{font-size:1.2rem;margin:.2em 0 1.4em;max-width:42ch}
 .badge{display:inline-block;background:var(--telha);color:#fff;font-weight:600;font-size:.88rem;padding:6px 12px;border-radius:3px;margin-bottom:14px}
 
-.bookbar{background:#f7eed6;color:var(--granito);display:grid;grid-template-columns:1fr 1fr .8fr auto;align-items:stretch;border-radius:6px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.bookbar{background:rgba(255,248,235,.16);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);color-scheme:dark;color:var(--granito);display:grid;grid-template-columns:1fr 1fr .8fr auto;align-items:stretch;border-radius:6px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
 .bookbar .f{min-width:0;padding:14px 20px;border-right:1px solid var(--linha);display:flex;flex-direction:column;justify-content:center}
 .bookbar label{font-size:.8rem;color:var(--pedra);font-weight:500}
 .bookbar input,.bookbar select{min-width:0;font:inherit;font-size:1.05rem;font-weight:600;border:0;background:transparent;color:var(--granito);padding:2px 0;width:100%}
 .bookbar .btn{border-radius:0 6px 6px 0;padding:0 30px;font-size:1.02rem}
-.bookbar{border:1.5px solid #6b4e35;overflow:hidden}
-.bookbar .f{border-color:#d9c9a8}
+.bookbar{border:1px solid rgba(255,248,235,.55);overflow:hidden}
+.bookbar .f{border-color:rgba(255,248,235,.35)}
+.bookbar label{color:rgba(255,248,235,.85)!important}
+.bookbar input,.bookbar select{color:#fff!important}
+.bookbar select option{color:#3a2414}
 .bookbar-msg{background:rgba(255,255,255,.96);color:#8a3b22;font-size:.92rem;padding:0 20px;max-height:0;overflow:hidden;transition:max-height .2s,padding .2s}
 .bookbar-msg.on{max-height:80px;padding:10px 20px}
 @media (max-width:760px){
@@ -285,9 +288,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 
 <section class="hero" id="hero">
   <div class="tri" aria-hidden="true">
-    <video muted playsinline loop preload="metadata" poster="vid/h3.jpg" data-src="vid/h3.mp4"></video>
-    <video muted playsinline loop preload="metadata" poster="vid/hero-m.jpg" data-src="vid/hero-m.mp4" data-m="vid/hero-m.mp4" data-mp="vid/hero-m.jpg"></video>
-    <video muted playsinline loop preload="metadata" poster="vid/h4.jpg" data-src="vid/h4.mp4"></video>
+    <video muted playsinline loop preload="metadata" poster="vid/t1.jpg" data-src="vid/t1.mp4"></video>
+    <video muted playsinline loop preload="metadata" poster="vid/t2.jpg" data-src="vid/t2.mp4" data-m="vid/t2.mp4" data-mp="vid/t2.jpg"></video>
+    <video muted playsinline loop preload="metadata" poster="vid/t3.jpg" data-src="vid/t3.mp4"></video>
   </div>
   <div class="hero-in">
     <div class="wrap">
