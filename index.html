@@ -376,6 +376,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 .mapcard-full>img{object-position:30% 50%}
 .mapcard-full .in::before{inset:-60px -90px;background:radial-gradient(closest-side,rgba(246,236,217,.96),rgba(246,236,217,.82) 55%,rgba(246,236,217,0))}
 @media (max-width:760px){.mapcard-full{min-height:360px;padding:24px 16px}}
+
+/* Contactos em faixa larga, com o poema do Caeiro, sobre o vale de Covide */
+#contactos{position:relative;padding:110px 0 46px;background:#2f2d29 url(img/vale.jpg) center 40%/cover no-repeat;color:#fff}
+#contactos::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,8,.42) 0,rgba(20,14,8,.5) 45%,rgba(20,14,8,.8))}
+#contactos>*{position:relative}
+#contactos .wrap{width:100%;margin-top:64px}
+#contactos h2{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+#contactos .contacts{border-top-color:rgba(255,255,255,.35)}
+#contactos .contacts a{color:#fff;border-bottom-color:rgba(255,255,255,.35)}
+#contactos .contacts small{color:rgba(255,255,255,.8)}
+#contactos .contacts a svg{color:#fff}
+@media (max-width:760px){#contactos{padding:72px 0 32px}#contactos .wrap{margin-top:44px}}
+/* O poema do Caeiro, dentro da faixa dos contactos */
+#contactos .caeiro{padding:0 20px;background:none;text-align:center}
+.caeiro p{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.caeiro p.cite{color:rgba(255,255,255,.82)}
+.caeiro .ouvir,.caeiro .viegas .vt{color:#fff!important}
+.caeiro .ouvir svg{color:#fff}
 /* Renovação: duas letras, mais espaço, linhas finas, uma só cor de destaque */
 :root{--lacre:#8e2a1c;--lacre-esc:#6f1f14;--lacre-claro:#f3e4dd}
 a{color:var(--lacre)}
@@ -517,13 +535,6 @@ h2{letter-spacing:.01em;margin-bottom:.5em}
   </div>
 </section>
 
-    <a class="mapcard mapcard-full" href="mapa/">
-      <img src="img/mapa-banda.jpg" alt="O mapa encantado do Gerês, com a Casa de Sá, a Calcedónia e a Serra do Gerês" loading="lazy">
-      <span class="in">
-        <h3>O encantado mapa do Gerês de Sá</h3>
-        <span class="go"><svg viewBox="-20 -20 40 40" aria-hidden="true"><circle r="18" fill="#f7eed6" stroke="#6b4e35" stroke-width="1.6"/><circle r="13.5" fill="none" stroke="#6b4e35" stroke-width=".7" stroke-dasharray="1.4 2"/><path d="M0-15 3 0 0 15-3 0z" fill="#8e2a1c"/><path d="M-15 0 0 3 15 0 0-3z" fill="#6b4e35"/><path d="M0-15 3 0H-3z" fill="#b4553a"/><circle r="1.8" fill="#f7eed6" stroke="#6b4e35" stroke-width=".8"/></svg><span>Explorar</span></span>
-      </span>
-    </a>
 
 <section id="porta">
   <div class="wrap">
@@ -554,6 +565,20 @@ h2{letter-spacing:.01em;margin-bottom:.5em}
       <figure><div class="tt yts"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/4M5Tk9pHBP4?rel=0&playsinline=1&controls=0" title="A correr com os garranos no Gerês" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
         <figcaption><b>Com os garranos</b> <span>· vídeo da Casa de Sá</span></figcaption></figure>
     </div>
+  </div>
+</section>
+
+    <a class="mapcard mapcard-full" href="mapa/">
+      <img src="img/mapa-banda.jpg" alt="O mapa encantado do Gerês, com a Casa de Sá, a Calcedónia e a Serra do Gerês" loading="lazy">
+      <span class="in">
+        <h3>O encantado mapa do Gerês de Sá</h3>
+        <span class="go"><svg viewBox="-20 -20 40 40" aria-hidden="true"><circle r="18" fill="#f7eed6" stroke="#6b4e35" stroke-width="1.6"/><circle r="13.5" fill="none" stroke="#6b4e35" stroke-width=".7" stroke-dasharray="1.4 2"/><path d="M0-15 3 0 0 15-3 0z" fill="#8e2a1c"/><path d="M-15 0 0 3 15 0 0-3z" fill="#6b4e35"/><path d="M0-15 3 0H-3z" fill="#b4553a"/><circle r="1.8" fill="#f7eed6" stroke="#6b4e35" stroke-width=".8"/></svg><span>Explorar</span></span>
+      </span>
+    </a>
+
+<section id="perto">
+  <div class="wrap">
+    <h2 class="sr-only">Perto da casa</h2>
     <div class="near">
       <div><b>Cantinho do Antigamente</b><span>restaurante a 1 min</span></div>
       <div><b>Bom Jesus das Mós</b><span>≈ 10 min (2 km)</span></div>
@@ -608,11 +633,18 @@ h2{letter-spacing:.01em;margin-bottom:.5em}
       </div>
     </div>
   </div>
-  </div>
 </section>
 
 
 <section id="contactos">
+  <div class="caeiro">
+  <blockquote>
+    <p>Saúdo-os e desejo-lhes sol,<br>E chuva, quando a chuva é precisa,<br>E que as suas casas tenham<br>Ao pé duma janela aberta<br>Uma cadeira predileta<br>Onde se sentem, lendo os meus versos.</p>
+    <p class="cite">Alberto Caeiro, <i>O Guardador de Rebanhos</i>, I (1914) · ed. Ivo Castro, Imprensa Nacional</p>
+  </blockquote>
+  
+  <div class="viegas" id="viegas"><button type="button" class="ouvir" id="ouvir" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1.4"/><path class="pl" d="M10 8l6 4-6 4z" fill="currentColor"/><path class="pa" d="M9.5 8h1.8v8H9.5zM12.7 8h1.8v8h-1.8z" fill="currentColor"/></svg><span>Ouvir o poema, dito por Mário Viegas</span></button><audio id="poema" src="audio/viegas-guardador.m4a" preload="none"></audio></div>
+</div>
   <div class="wrap">
     <h2>Contactos</h2>
     <div class="contacts">
@@ -624,14 +656,6 @@ h2{letter-spacing:.01em;margin-bottom:.5em}
   </div>
 </section>
 
-<section class="caeiro" aria-label="Boas-vindas">
-  <blockquote>
-    <p>Saúdo-os e desejo-lhes sol,<br>E chuva, quando a chuva é precisa,<br>E que as suas casas tenham<br>Ao pé duma janela aberta<br>Uma cadeira predileta<br>Onde se sentem, lendo os meus versos.</p>
-    <p class="cite">Alberto Caeiro, <i>O Guardador de Rebanhos</i>, I (1914) · ed. Ivo Castro, Imprensa Nacional</p>
-  </blockquote>
-  
-  <div class="viegas" id="viegas"><button type="button" class="ouvir" id="ouvir" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1.4"/><path class="pl" d="M10 8l6 4-6 4z" fill="currentColor"/><path class="pa" d="M9.5 8h1.8v8H9.5zM12.7 8h1.8v8h-1.8z" fill="currentColor"/></svg><span>Ouvir o poema, dito por Mário Viegas</span></button><audio id="poema" src="audio/viegas-guardador.m4a" preload="none"></audio></div>
-</section>
 <footer>
   <div class="wrap">
     <div>Casa de Sá · Lugar de Sá, Covide, Terras de Bouro<br>Alojamento Local n.º 174389/AL</div>
