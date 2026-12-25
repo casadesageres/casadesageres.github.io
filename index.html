@@ -416,6 +416,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 @media (max-width:1100px){.amen div{grid-template-columns:1fr;gap:1px}}
 @media (max-width:900px){.visita .phone{max-width:300px;margin:0 auto}}
 .phone{border-radius:0}
+
+/* Galeria em três painéis, como o topo do site */
+.tri3{display:grid;grid-template-columns:1fr 1.8fr 1fr;gap:3px;height:min(68vh,600px);background:#2f2d29}
+.tp{position:relative;margin:0;overflow:hidden;background:#2f2d29}
+.tp-img{position:absolute;inset:0;padding:0;border:0;background:none;cursor:zoom-in}
+.tp-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.tp:hover .tp-img img{transform:scale(1.02)}
+.tp figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 14px;background:linear-gradient(180deg,rgba(20,14,8,0),rgba(20,14,8,.7));color:#fff;pointer-events:none;display:flex;flex-direction:column;gap:2px}
+.tp figcaption b{font:600 1.25rem "Crimson Text",Georgia,serif;letter-spacing:.02em}
+.tp figcaption span{font-size:.85rem;opacity:.85}
+.tp-ar{position:absolute;top:calc(50% - 20px);width:40px;height:40px;border:0;background:rgba(247,242,236,.72);color:var(--granito);font-size:1.5rem;line-height:1;cursor:pointer;opacity:0;transition:opacity .2s}
+.tp-p{left:0}.tp-n{right:0}
+.tp:hover .tp-ar,.tp:focus-within .tp-ar{opacity:1}
+@media (hover:none){.tp-ar{opacity:1}}
+@media (max-width:760px){.tri3{grid-template-columns:1fr;height:auto;gap:4px}.tp{aspect-ratio:4/3}}
+@media (prefers-reduced-motion:reduce){.tp-img img{transition:none}}
 /* Renovação: duas letras, mais espaço, linhas finas, uma só cor de destaque */
 :root{--lacre:#8e2a1c;--lacre-esc:#6f1f14;--lacre-claro:#f3e4dd}
 a{color:var(--lacre)}
@@ -533,18 +549,7 @@ h2{letter-spacing:.01em;margin-bottom:.5em}
 <section id="casa">
   <div class="wrap">
     <h2 class="sr-only">Fotografias</h2>
-    <div class="gv" id="gallery" style="margin-top:0">
-      <div class="gv-main">
-        <button type="button" class="gv-big" id="gvBig" aria-label="Ver em ecrã inteiro"><img id="gvImg" alt=""></button>
-        <button type="button" class="gv-ar gv-p" id="gvP" aria-label="Fotografia anterior">‹</button>
-        <button type="button" class="gv-ar gv-n" id="gvN" aria-label="Fotografia seguinte">›</button>
-        <p class="gv-cap"><span id="gvCap"></span><span id="gvNum"></span></p>
-      </div>
-      <div class="gv-side">
-        <div class="gv-tabs" id="gvTabs"></div>
-        <div class="gv-th" id="gvTh"></div>
-      </div>
-    </div>
+    <div class="tri3" id="gallery"></div>
   </div>
 </section>
 
@@ -761,42 +766,33 @@ const vio = new IntersectionObserver(es=>es.forEach(e=>{ if(RM) return; const v=
 
 /* Galeria */
 const PHOTOS = [
-  ["fachada","Fachada","A casa"],
-  ["fachada2","Rua da Casa de Sá","A casa"],
-  ["sala","Sala com lareira e sofás","A casa"],
   ["quarto1","Quarto de casal","Quartos e casas de banho"],
   ["quarto2","Quarto de casal","Quartos e casas de banho"],
   ["quarto4","Quarto de casal","Quartos e casas de banho"],
   ["quarto3","Quarto com duas camas","Quartos e casas de banho"],
   ["wc","Casa de banho","Quartos e casas de banho"],
+  ["fachada","Fachada","A casa"],
+  ["sala","Sala com lareira e sofás","A casa"],
+  ["fachada2","Rua da Casa de Sá","A casa"],
   ["mesa","Mesa de jantar e cozinha","Cozinha e jogos"],
   ["cozinha","Cozinha equipada","Cozinha e jogos"],
-  ["jogos","Sala de jogos com matraquilhos","Cozinha e jogos"],
-  ["vista","Vista sobre os telhados de Covide","Aldeia"],
-  ["vale","O vale de Covide","Aldeia"]
+  ["jogos","Sala de jogos com matraquilhos","Cozinha e jogos"]
 ];
-let gCur=0;
-const gImg=document.getElementById("gvImg"), gTabs=document.getElementById("gvTabs"), gTh=document.getElementById("gvTh");
-const GRUPOS=[...new Set(PHOTOS.map(p=>p[2]))];
-GRUPOS.forEach(gr=>{const t=document.createElement("button"); t.type="button"; t.textContent=T(gr); t.dataset.g=gr; t.onclick=()=>gShow(PHOTOS.findIndex(p=>p[2]===gr)); gTabs.appendChild(t);});
-PHOTOS.forEach((p,i)=>{const b=document.createElement("button"); b.type="button"; b.setAttribute("aria-label",T("Ver fotografia: ")+T(p[1])); b.innerHTML='<img loading="lazy" src="img/'+p[0]+'-p.webp" alt="">'; b.onclick=()=>gShow(i); gTh.appendChild(b);});
-function gShow(i){
-  gCur=(i+PHOTOS.length)%PHOTOS.length; const p=PHOTOS[gCur];
-  gImg.src="img/"+p[0]+".webp"; gImg.alt=T(p[1]);
-  document.getElementById("gvCap").textContent=T(p[1]); document.getElementById("gvNum").textContent=(gCur+1)+" / "+PHOTOS.length;
-  [...gTabs.children].forEach(t=>t.classList.toggle("on",t.dataset.g===p[2]));
-  [...gTh.children].forEach((t,k)=>t.classList.toggle("on",k===gCur));
-  const th=gTh.children[gCur]; if(th) gTh.scrollTo({left:th.offsetLeft-gTh.clientWidth/2+th.clientWidth/2,top:th.offsetTop-gTh.clientHeight/2+th.clientHeight/2,behavior:RM?"auto":"smooth"});
-}
-document.getElementById("gvP").onclick=()=>gShow(gCur-1);
-document.getElementById("gvN").onclick=()=>gShow(gCur+1);
-document.getElementById("gvBig").onclick=()=>openLb(gCur);
-{let x0=null; const m=document.querySelector(".gv-main");
- m.addEventListener("touchstart",e=>{x0=e.touches[0].clientX;},{passive:true});
- m.addEventListener("touchend",e=>{ if(x0==null) return; const dx=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)>40) gShow(gCur+(dx<0?1:-1)); });}
-gShow(0);
+{const box=document.getElementById("gallery");
+ ["Quartos e casas de banho","A casa","Cozinha e jogos"].forEach(gr=>{
+  const idx=PHOTOS.map((p,i)=>p[2]===gr?i:-1).filter(i=>i>=0); let k=0;
+  const f=document.createElement("figure"); f.className="tp";
+  f.innerHTML='<button type="button" class="tp-img"><img loading="lazy" alt=""></button><button type="button" class="tp-ar tp-p" aria-label="'+T("Fotografia anterior")+'">‹</button><button type="button" class="tp-ar tp-n" aria-label="'+T("Fotografia seguinte")+'">›</button><figcaption><b>'+T(gr)+'</b><span></span></figcaption>';
+  const img=f.querySelector("img"), cap=f.querySelector("figcaption span"), big=f.querySelector(".tp-img");
+  const show=n=>{k=(n+idx.length)%idx.length; const p=PHOTOS[idx[k]]; img.src="img/"+p[0]+".webp"; img.alt=T(p[1]); big.setAttribute("aria-label",T("Ver fotografia: ")+T(p[1])); cap.textContent=T(p[1])+" · "+(k+1)+" / "+idx.length;};
+  f.querySelector(".tp-p").onclick=()=>show(k-1); f.querySelector(".tp-n").onclick=()=>show(k+1);
+  big.onclick=()=>openLb(idx[k]);
+  let x0=null; f.addEventListener("touchstart",e=>{x0=e.touches[0].clientX;},{passive:true});
+  f.addEventListener("touchend",e=>{if(x0==null)return; const dx=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)>40) show(k+(dx<0?1:-1));});
+  show(0); box.appendChild(f);
+ });}
 const lb=document.getElementById("lb"), lbImg=lb.querySelector("img"); let cur=0;
-function openLb(i){cur=(i+PHOTOS.length)%PHOTOS.length; if(typeof gShow==="function"&&cur!==gCur) gShow(cur); lbImg.src="img/"+PHOTOS[cur][0]+".webp"; lbImg.alt=T(PHOTOS[cur][1]); lb.classList.add("on"); lb.querySelector(".lb-x").focus();}
+function openLb(i){cur=(i+PHOTOS.length)%PHOTOS.length; lbImg.src="img/"+PHOTOS[cur][0]+".webp"; lbImg.alt=T(PHOTOS[cur][1]); lb.classList.add("on"); lb.querySelector(".lb-x").focus();}
 lb.querySelector(".lb-x").onclick=()=>lb.classList.remove("on");
 lb.querySelector(".lb-p").onclick=()=>openLb(cur-1);
 lb.querySelector(".lb-n").onclick=()=>openLb(cur+1);
