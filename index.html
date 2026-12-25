@@ -9,7 +9,7 @@
 <meta property="og:description" content="Casa de pedra em Covide, no Gerês. Reserva direta pelo WhatsApp.">
 <meta property="og:image" content="https://casadesageres.github.io/img/fachada-casa.jpg">
 <meta property="og:type" content="website">
-<link rel="icon" href="img/casa-icon.svg" type="image/svg+xml">
+<link rel="icon" href="img/sa-cursor.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Figtree:wght@400;500;600&family=Almendra:wght@400;700&family=Uncial+Antiqua&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&display=swap" rel="stylesheet">
@@ -39,9 +39,9 @@ header.top.solid{background:rgba(244,242,237,.96);backdrop-filter:blur(6px);colo
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
 .logo{display:inline-flex;align-items:center;gap:10px;font-family:"Crimson Text",Georgia,serif;font-size:1.6rem;font-weight:600;text-decoration:none;color:inherit}
 .logo img{filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
-.logo .sa{width:24px;height:auto;margin-left:-4px;transform:translateY(-3px);filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
+.logo .sa{width:36px;height:auto;margin-right:-2px;transform:translateY(-3px);filter:drop-shadow(0 0 1px rgba(255,248,230,.55)) drop-shadow(0 1px 3px rgba(0,0,0,.45))}
 .logo{white-space:nowrap;font-family:"Bodoni Moda","Crimson Text",Georgia,serif;font-weight:500;letter-spacing:.01em}
-@media (max-width:460px){.logo{font-size:1.15rem;gap:6px}.logo .sa{width:18px}.logo img{width:32px;height:auto}.top .btn-line{padding:9px 12px}.top .btn-line .ic{display:none}}
+@media (max-width:460px){.logo{font-size:1.15rem;gap:6px}.logo .sa{width:28px}.top .btn-line{padding:9px 12px}.top .btn-line .ic{display:none}}
 nav.menu{display:flex;gap:22px;font-size:.96rem;flex-shrink:0;white-space:nowrap;margin-left:40px}
 @media (max-width:1100px){.musica span{display:none}}
 nav.menu a{text-decoration:none;color:inherit;opacity:.92;display:inline-flex;align-items:center;gap:7px}
@@ -326,10 +326,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 
 <header class="top" id="top">
   <div class="wrap">
-    <a class="logo" href="#"><img src="img/casa-icon.svg" alt="" width="40" height="35">Casa de Sá<img class="sa" src="img/sa-cursor.svg" alt="" width="24" height="29" title="O Sá, vezeiro"></a>
+    <a class="logo" href="#"><img class="sa" src="img/sa-cursor.svg" alt="" width="36" height="44" title="O Sá, vezeiro">Casa de Sá</a>
     <nav class="menu" aria-label="Secções">
-      <a href="#casa"><span>A casa</span></a>
       <a href="#visita"><span>Por dentro</span></a>
+      <a href="#casa"><span>A casa</span></a>
       <a href="#porta"><span>Gerês</span></a>
       <a href="mapa/"><span>Mapa encantado</span></a>
       <a href="#contactos"><span>Contactos</span></a>
@@ -369,14 +369,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   </div>
 </section>
 
-<section id="casa">
-  <div class="wrap">
-    <h2>A casa</h2>
-    <p class="lead">A Casa de Sá fica no Lugar de Sá, em Covide, à porta do trilho da Calcedónia, da Geira Romana e dos poços da Serra mágica do Gerês.</p>
-    <div class="gallery" id="gallery"></div>
-  </div>
-</section>
-
 <section id="visita">
   <div class="wrap visita">
     <div class="phone"><video id="visitaVid" src="vid/visita.mp4" poster="vid/visita.jpg" muted playsinline loop preload="none" aria-label="Vídeo de visita à Casa de Sá"></video></div>
@@ -397,6 +389,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
         <div><h3>Assistência</h3><p>Sempre que precisares, pelo 923 125 413</p></div>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="casa">
+  <div class="wrap">
+    <h2>A casa</h2>
+    <p class="lead">A Casa de Sá fica no Lugar de Sá, em Covide, à porta do trilho da Calcedónia, da Geira Romana e dos poços da Serra mágica do Gerês.</p>
+    <div class="gallery" id="gallery"></div>
   </div>
 </section>
 
