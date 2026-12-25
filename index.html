@@ -370,6 +370,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 #visita{padding-bottom:56px}
 .tk-score span{display:inline-block;white-space:nowrap}
 @media (max-width:760px){.ticker{min-height:340px;padding-bottom:24px}.tk-run q{font-size:1.1rem}}
+
+/* Mapa encantado em faixa larga, logo a seguir à faixa de Covide */
+.mapcard-full{display:flex;margin:0;border-radius:0;min-height:min(58vh,500px);padding:40px max(24px,calc((100vw - 1112px)/2))}
+.mapcard-full>img{object-position:30% 50%}
+.mapcard-full .in::before{inset:-60px -90px;background:radial-gradient(closest-side,rgba(246,236,217,.96),rgba(246,236,217,.82) 55%,rgba(246,236,217,0))}
+@media (max-width:760px){.mapcard-full{min-height:360px;padding:24px 16px}}
 /* Renovação: duas letras, mais espaço, linhas finas, uma só cor de destaque */
 :root{--lacre:#8e2a1c;--lacre-esc:#6f1f14;--lacre-claro:#f3e4dd}
 a{color:var(--lacre)}
@@ -512,6 +518,14 @@ h2{letter-spacing:.01em;margin-bottom:.5em}
   </div>
 </section>
 
+    <a class="mapcard mapcard-full" href="mapa/">
+      <img src="img/mapa-banda.jpg" alt="O mapa encantado do Gerês, com a Casa de Sá, a Calcedónia e a Serra do Gerês" loading="lazy">
+      <span class="in">
+        <h3>O encantado mapa do Gerês de Sá</h3>
+        <span class="go"><svg viewBox="-20 -20 40 40" aria-hidden="true"><circle r="18" fill="#f7eed6" stroke="#6b4e35" stroke-width="1.6"/><circle r="13.5" fill="none" stroke="#6b4e35" stroke-width=".7" stroke-dasharray="1.4 2"/><path d="M0-15 3 0 0 15-3 0z" fill="#8e2a1c"/><path d="M-15 0 0 3 15 0 0-3z" fill="#6b4e35"/><path d="M0-15 3 0H-3z" fill="#b4553a"/><circle r="1.8" fill="#f7eed6" stroke="#6b4e35" stroke-width=".8"/></svg><span>Explorar</span></span>
+      </span>
+    </a>
+
 <section id="porta">
   <div class="wrap">
     <h2>O Gerês à porta</h2>
@@ -541,13 +555,6 @@ h2{letter-spacing:.01em;margin-bottom:.5em}
       <figure><div class="tt yts"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/4M5Tk9pHBP4?rel=0&playsinline=1&controls=0" title="A correr com os garranos no Gerês" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
         <figcaption><b>Com os garranos</b> <span>· vídeo da Casa de Sá</span></figcaption></figure>
     </div>
-    <a class="mapcard" style="margin:40px 0 6px" href="mapa/">
-      <img src="img/mapa-banda.jpg" alt="O mapa encantado do Gerês, com a Casa de Sá, a Calcedónia e a Serra do Gerês" loading="lazy">
-      <span class="in">
-        <h3>O encantado mapa do Gerês de Sá</h3>
-        <span class="go"><svg viewBox="-20 -20 40 40" aria-hidden="true"><circle r="18" fill="#f7eed6" stroke="#6b4e35" stroke-width="1.6"/><circle r="13.5" fill="none" stroke="#6b4e35" stroke-width=".7" stroke-dasharray="1.4 2"/><path d="M0-15 3 0 0 15-3 0z" fill="#8e2a1c"/><path d="M-15 0 0 3 15 0 0-3z" fill="#6b4e35"/><path d="M0-15 3 0H-3z" fill="#b4553a"/><circle r="1.8" fill="#f7eed6" stroke="#6b4e35" stroke-width=".8"/></svg><span>Explorar</span></span>
-      </span>
-    </a>
     <div class="near">
       <div><b>Cantinho do Antigamente</b><span>restaurante a 1 min</span></div>
       <div><b>Bom Jesus das Mós</b><span>≈ 10 min (2 km)</span></div>
