@@ -924,13 +924,15 @@ function epoca(d){
 }
 /* Taxa municipal turística de Terras de Bouro: 1 € por hóspede (13 anos ou mais) e por noite, de 1 de maio a 31 de outubro, até 5 noites */
 const TAXA = 1, TAXA_MAX = 5;
+/* Preço base até 4 pessoas; a partir da 5.ª, 10 a 15 € por pessoa e por noite */
+const BASE_PAX = 4, EXTRA = [10,15];
 function noitesTaxa(a,b){ let n=0; for(let d=a; d<b; d=addDays(d,1)){ const md=d.slice(5); if(md>="05-01"&&md<="10-31") n++; } return Math.min(n,TAXA_MAX); }
 function estimativa(a,b,pets){
   let lo=0,hi=0,aberto=false;
   for(let d=a; d<b; d=addDays(d,1)){const p=PRECO[epoca(d)]; lo+=p[0]; if(p[1]==null) aberto=true; else hi+=p[1];}
-  const pax=+(document.getElementById("bPax")||{value:2}).value, taxa=TAXA*pax*noitesTaxa(a,b);
+  const pax=+(document.getElementById("bPax")||{value:2}).value, taxa=TAXA*pax*noitesTaxa(a,b), n=nights(a,b), ext=Math.max(0,pax-BASE_PAX);
   const fix=LIMPEZA+ANIMAL*pets+taxa;
-  return {lo:lo+fix, hi:aberto?null:hi+fix, n:nights(a,b), taxa:taxa};
+  return {lo:lo+fix+ext*n*EXTRA[0], hi:aberto?null:hi+fix+ext*n*EXTRA[1], n:n, taxa:taxa, ext:ext};
 }
 const eur = v => v.toLocaleString("pt-PT")+" €";
 const estTxt = e => e.hi==null ? (LANG==="en"?"from ":"a partir de ")+eur(e.lo) : (e.lo===e.hi?eur(e.lo):eur(e.lo)+(LANG==="en"?" to ":" a ")+eur(e.hi));
@@ -1004,8 +1006,8 @@ function update(){
   if(ci&&co){
     const e=estimativa(ci,co,+bPets.value), pets=+bPets.value;
     const det = LANG==="en"
-      ? nTxt(e.n)+" + cleaning "+eur(LIMPEZA)+(e.taxa?" + tourist tax "+eur(e.taxa):"")+(pets?" · pets: deposit on request":"")
-      : nTxt(e.n)+" + limpeza "+eur(LIMPEZA)+(e.taxa?" + taxa turística "+eur(e.taxa):"")+(pets?" · animais: caução sob consulta":"");
+      ? nTxt(e.n)+(e.ext?" (incl. "+e.ext+(e.ext>1?" extra guests":" extra guest")+")":"")+" + cleaning "+eur(LIMPEZA)+(e.taxa?" + tourist tax "+eur(e.taxa):"")+(pets?" · pets: deposit on request":"")
+      : nTxt(e.n)+(e.ext?" (com "+e.ext+(e.ext>1?" pessoas extra":" pessoa extra")+")":"")+" + limpeza "+eur(LIMPEZA)+(e.taxa?" + taxa turística "+eur(e.taxa):"")+(pets?" · animais: caução sob consulta":"");
     bEst.innerHTML='<span>'+(LANG==="en"?"Estimated total":"Total estimado")+' <b>'+estTxt(e)+'</b></span><span class="det">'+det+'</span><span class="nota">'+(LANG==="en"?"Indicative price, extras not included. The manager confirms the final price on WhatsApp.":"Valor indicativo, sem extras. O gestor confirma o preço final pelo WhatsApp.")+'</span>';
     bEst.hidden=false;
   } else bEst.hidden=true;
