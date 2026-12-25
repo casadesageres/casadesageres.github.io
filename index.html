@@ -154,7 +154,7 @@ nav.menu a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
 .yt .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:48px;border-radius:12px;background:rgba(180,85,58,.95);display:flex;align-items:center;justify-content:center}
 .yt .play::after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:4px}
 .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.tts{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px}.tts figure{margin:0;width:min(325px,100%)}
+.tts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-top:22px;max-width:1000px}.tts figure{margin:0}
 .tt{position:relative;aspect-ratio:9/16;border-radius:3px;overflow:hidden;background:linear-gradient(160deg,#3b5a3a,#1f2f2a 70%)}
 .tt button{position:absolute;inset:0;border:0;background:none;color:#f7eed6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font:400 1.7rem "Uncial Antiqua",serif;cursor:pointer}
 .tt small{font:600 .8rem Figtree,sans-serif;opacity:.8}
