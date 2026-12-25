@@ -1043,7 +1043,7 @@ function update(){
     const det = LANG==="en"
       ? nTxt(e.n)+(e.ext?" (incl. "+e.ext+(e.ext>1?" extra guests":" extra guest")+")":"")+" + cleaning "+eur(LIMPEZA)+(e.taxa?" + tourist tax "+eur(e.taxa):"")+(pets?" · pets: deposit on request":"")
       : nTxt(e.n)+(e.ext?" (com "+e.ext+(e.ext>1?" pessoas extra":" pessoa extra")+")":"")+" + limpeza "+eur(LIMPEZA)+(e.taxa?" + taxa turística "+eur(e.taxa):"")+(pets?" · animais: caução sob consulta":"");
-    bEst.innerHTML='<button type="button" class="btn btn-lacre bp-go" onclick="pedirReserva()">'+(LANG==="en"?"Request booking on WhatsApp":"Pedir reserva pelo WhatsApp")+'</button><span>'+(LANG==="en"?"Estimated total":"Total estimado")+' <b>'+estTxt(e)+'</b></span><span class="det">'+det+'</span><span class="nota">'+(LANG==="en"?"Indicative price, extras not included. The manager confirms the final price on WhatsApp.":"Valor indicativo, sem extras. O gestor confirma o preço final pelo WhatsApp.")+'</span>';
+    bEst.innerHTML='<button type="button" class="btn btn-lacre bp-go" onclick="pedirReserva()">'+(LANG==="en"?"Request booking on WhatsApp":"Pedir reserva pelo WhatsApp")+'</button><span>'+(LANG==="en"?"Estimated total":"Total estimado")+' <b>'+estTxt(e)+'</b></span><span class="det">'+det+'</span>';
     bEst.hidden=false;
     document.getElementById("sbTot").textContent=estTxt(e);
     document.getElementById("sbDat").textContent=fmt(ci).slice(0,5)+" — "+fmt(co).slice(0,5)+" · "+nTxt(e.n)+" · "+bPax.value+(LANG==="en"?" guests":" pessoas");
