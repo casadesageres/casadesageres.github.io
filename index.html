@@ -78,7 +78,7 @@ nav.menu a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
 .hero .sub{font-size:1.2rem;margin:.2em 0 1.4em;max-width:42ch}
 .badge{display:inline-block;background:var(--telha);color:#fff;font-weight:600;font-size:.88rem;padding:6px 12px;border-radius:3px;margin-bottom:14px}
 
-.bookbar{background:rgba(255,248,235,.16);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);color-scheme:dark;color:var(--granito);display:grid;grid-template-columns:1fr 1fr .8fr auto;align-items:stretch;border-radius:6px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.bookbar{background:rgba(255,248,235,.07);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);text-shadow:0 1px 3px rgba(0,0,0,.55);color-scheme:dark;color:var(--granito);display:grid;grid-template-columns:1fr 1fr .8fr auto;align-items:stretch;border-radius:6px;box-shadow:none}
 .bookbar .f{min-width:0;padding:14px 20px;border-right:1px solid var(--linha);display:flex;flex-direction:column;justify-content:center}
 .bookbar label{font-size:.8rem;color:var(--pedra);font-weight:500}
 .bookbar input,.bookbar select{min-width:0;font:inherit;font-size:1.05rem;font-weight:600;border:0;background:transparent;color:var(--granito);padding:2px 0;width:100%}
@@ -578,7 +578,7 @@ const vio = new IntersectionObserver(es=>es.forEach(e=>{ if(RM) return; const v=
 
 /* Galeria */
 const PHOTOS = [
-  ["fachada","Fachada de granito da Casa de Sá, com duas portas de madeira e vasos nas janelas","tall"],
+  ["fachada","Fachada de granito da Casa de Sá, com duas portas de madeira e vasos nas janelas","big"],
   ["sala","Sala com lareira e sofás","big"],
   ["mesa","Mesa de jantar e cozinha",""],
   ["cozinha","Cozinha equipada",""],
@@ -589,8 +589,8 @@ const PHOTOS = [
   ["wc","Casa de banho",""],
   ["vista","Vista sobre os telhados de Covide",""],
   ["vale","O vale de Covide","wide"],
-  ["fachada2","Rua da Casa de Sá",""],
-  ["quarto4","Quarto de casal",""]
+  ["fachada2","Rua da Casa de Sá","wide"],
+  ["quarto4","Quarto de casal","wide"]
 ];
 const g = document.getElementById("gallery");
 PHOTOS.forEach((p,i)=>{
