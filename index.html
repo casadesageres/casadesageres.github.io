@@ -326,6 +326,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 
 .bp-est{margin:18px 0 0;padding:14px 0;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 18px}
 .bp-est[hidden]{display:none}
+.bp-est .bp-go{order:3;flex-basis:100%;padding:14px;font-size:1.02rem}
 .bp-est b{font-family:"Crimson Text",Georgia,serif;font-weight:600;font-size:1.5rem;color:var(--granito)}
 .bp-est .det{font-size:.9rem;color:var(--pedra)}
 .bp-est .nota{flex-basis:100%;font-size:.8rem;color:var(--pedra)}
@@ -1013,6 +1014,7 @@ function pick(s){
     if(e && !rangeFree(ci,s) && !nightBusy(s)){ ci=s; co=null; stat((LANG==="en"?"Check-in ":"Entrada ")+fmt(ci)+(LANG==="en"?" · now choose the check-out day":" · agora escolha o dia de saída")); update(); render(); return; }
     if(e){ stat(e,true); return; }
     co=s; stat(fmt(ci)+" — "+fmt(co)+" · "+nTxt(nights(ci,co)));
+    setTimeout(()=>{ const r=bEst.getBoundingClientRect(); if(r.bottom>innerHeight||r.top<70) bEst.scrollIntoView({block:"center",behavior:RM?"auto":"smooth"}); },60);
   }
   update(); render();
 }
@@ -1030,7 +1032,7 @@ function update(){
     const det = LANG==="en"
       ? nTxt(e.n)+(e.ext?" (incl. "+e.ext+(e.ext>1?" extra guests":" extra guest")+")":"")+" + cleaning "+eur(LIMPEZA)+(e.taxa?" + tourist tax "+eur(e.taxa):"")+(pets?" · pets: deposit on request":"")
       : nTxt(e.n)+(e.ext?" (com "+e.ext+(e.ext>1?" pessoas extra":" pessoa extra")+")":"")+" + limpeza "+eur(LIMPEZA)+(e.taxa?" + taxa turística "+eur(e.taxa):"")+(pets?" · animais: caução sob consulta":"");
-    bEst.innerHTML='<span>'+(LANG==="en"?"Estimated total":"Total estimado")+' <b>'+estTxt(e)+'</b></span><span class="det">'+det+'</span><span class="nota">'+(LANG==="en"?"Indicative price, extras not included. The manager confirms the final price on WhatsApp.":"Valor indicativo, sem extras. O gestor confirma o preço final pelo WhatsApp.")+'</span>';
+    bEst.innerHTML='<button type="button" class="btn btn-lacre bp-go" onclick="pedirReserva()">'+(LANG==="en"?"Request booking on WhatsApp":"Pedir reserva pelo WhatsApp")+'</button><span>'+(LANG==="en"?"Estimated total":"Total estimado")+' <b>'+estTxt(e)+'</b></span><span class="det">'+det+'</span><span class="nota">'+(LANG==="en"?"Indicative price, extras not included. The manager confirms the final price on WhatsApp.":"Valor indicativo, sem extras. O gestor confirma o preço final pelo WhatsApp.")+'</span>';
     bEst.hidden=false;
   } else bEst.hidden=true;
   document.getElementById("qIn").textContent = ci?fmt(ci):T("Entrada");
@@ -1045,15 +1047,18 @@ document.addEventListener("click",e=>{ if(!panel.hidden && !e.target.closest("#b
 document.addEventListener("keydown",e=>{ if(e.key==="Escape") closePanel(); });
 document.getElementById("bPrev").onclick=()=>{start=Math.max(0,start-1);render();};
 document.getElementById("bNext").onclick=()=>{start=Math.min(12-nMonths(),start+1);render();};
-document.getElementById("topBook").addEventListener("click",e=>{ e.preventDefault(); scrollTo({top:0,behavior:RM?"auto":"smooth"}); setTimeout(openPanel,RM?0:350); });
-document.getElementById("bookbar").addEventListener("submit",e=>{
-  e.preventDefault();
-  if(!(ci&&co)){ openPanel(); stat(ci?T("Agora escolha o dia de saída"):T("Escolha o dia de entrada"),true); return; }
-  { const u=wa(waText()); let w=null; try{ w=window.open(u,"_blank"); }catch(e){} if(!w) location.href=u; }
+document.getElementById("topBook").addEventListener("click",e=>{ e.preventDefault(); if(ci&&co){ pedirReserva(); return; } scrollTo({top:0,behavior:RM?"auto":"smooth"}); setTimeout(openPanel,RM?0:350); });
+/* Pedir reserva: abre o WhatsApp com as datas, os hóspedes e a estimativa */
+function pedirReserva(){
+  if(!(ci&&co)){ openPanel(); stat(ci?T("Agora escolha o dia de saída"):T("Escolha o dia de entrada"),true); return false; }
   const ex=chosenExtras();
   notify("Pedido de reserva pelo site"+(LANG==="en"?" (EN)":""),"Entrada "+fmt(ci)+" · Saída "+fmt(co)+" ("+nights(ci,co)+" noites) · "+bPax.value+" hóspedes"+(+bPets.value?" · Animais: "+bPets.value:"")+" · Estimativa: "+estTxt(estimativa(ci,co,+bPets.value))+(ex.length?" · Extras: "+ex.join(", "):""));
-  feliz(bbBtn);
-});
+  const u=wa(waText());
+  if(matchMedia("(pointer:coarse)").matches){ location.href=u; }
+  else { let w=null; try{ w=window.open(u,"_blank"); }catch(e){} if(!w) location.href=u; }
+  return true;
+}
+document.getElementById("bookbar").addEventListener("submit",e=>{ e.preventDefault(); if(pedirReserva()) feliz(bbBtn); });
 update();
 
 fetch("availability.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
