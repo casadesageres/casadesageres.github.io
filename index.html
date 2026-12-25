@@ -449,11 +449,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 .open>.is-more{display:flex!important}
 .rows.open>.is-more{display:block!important}
 .vermais{display:inline-block;margin:14px 0 0;padding:8px 0;border:0;background:none;font:500 .95rem Figtree,sans-serif;color:var(--lacre);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
-/* Telemóvel: TikToks numa fila que desliza, botões maiores, vídeo da casa mais pequeno */
+/* Telemóvel: TikToks numa fila que desliza, botões maiores, vídeo da casa à largura das margens */
 @media (max-width:760px){
   .tts{display:flex!important;overflow-x:auto;gap:10px;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
   .tts>figure{flex:0 0 132px;scroll-snap-align:start;margin:0}
-  .visita .phone{max-width:230px}
+  .visita .phone{max-width:none;width:100%;margin:0;aspect-ratio:4/5;max-height:72vh}
 }
 @media (max-width:460px){
   .musica,#langBtn{min-height:44px;justify-content:center;display:inline-flex;align-items:center}
